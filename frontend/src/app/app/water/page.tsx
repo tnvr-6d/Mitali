@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Camera, Droplets, Loader2, CheckCircle2, AlertTriangle } from "lucide-react";
+import Link from "next/link";
+import { Camera, Droplets, Loader2, CheckCircle2, AlertTriangle, FlaskConical, ChevronRight } from "lucide-react";
 import { api, WaterData } from "@/lib/api";
 import { useApp } from "@/lib/i18n";
 import { formatNum } from "@/lib/format";
@@ -35,6 +36,21 @@ export default function WaterPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-extrabold text-slate-900">{t("water.title")}</h1>
+
+      <Link
+        href="/app/water/plan"
+        className="relative overflow-hidden flex items-center gap-3 rounded-3xl bg-teal-900 text-white p-4 shadow-md"
+      >
+        <div className="absolute inset-0 net-pattern" />
+        <span className="relative w-11 h-11 rounded-2xl bg-amber-400 text-teal-950 flex items-center justify-center shrink-0">
+          <FlaskConical className="w-6 h-6" />
+        </span>
+        <span className="relative min-w-0 flex-1">
+          <span className="block text-sm font-extrabold">পূর্ণ পানি পরীক্ষা ও করণীয়</span>
+          <span className="block text-[11px] text-teal-100">DO, pH, অ্যামোনিয়া, ক্ষারত্ব, স্বচ্ছতা, BOD/COD + আবহাওয়া → চুন, সার, জিওলাইট কতটুকু ও কোথায় পাবেন</span>
+        </span>
+        <ChevronRight className="relative w-5 h-5 text-amber-300 shrink-0" />
+      </Link>
 
       {/* Strip Photo Reader */}
       <div className="bg-white rounded-3xl p-4 border border-teal-100 shadow-xs space-y-3">

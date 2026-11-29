@@ -79,6 +79,10 @@ Rules for these modules:
 - Ban dates, BMD signals and spawning seasons are illustrative; real values must come from BMD / Department of Fisheries notices.
 - Maps use the shared `components/MockMap.tsx` (Leaflet, client-only).
 
+## Water Advisor (Khamar)
+- `/app/water/plan` — full water test (temp, DO, pH, ammonia, nitrite, alkalinity, hardness, Secchi transparency, optional lab BOD/COD, water color, H2S smell, fish gasping) + tonight's weather + pond size → ordered action plan (এখনই / আজ রাতে / আগামী ৩ দিনে) with lime, zeolite, fertilizer (urea+TSP), aerator quantities for the pond, approximate cost and where to buy.
+- Logic is a deterministic rules engine in `frontend/src/lib/waterAdvisor.ts` (no LLM). All thresholds and per-decimal rates are `reviewed: false` and must be verified against DoF guidelines. It never recommends antibiotic/medicine doses. Phase 1 should move it to `backend/app/engines/water_advisor.py` with tests.
+
 ## Design system — "নদী ও হলুদ" (River & Turmeric)
 - In `globals.css`, Tailwind `teal-*` is remapped to deep river-ink blue (primary) and `amber-*` to turmeric yellow (accent/CTAs). Keep using these class names.
 - Background cream `#FFF8EC`. Headings use Baloo Da 2 (`--font-baloo`), body Hind Siliguri.

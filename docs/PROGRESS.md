@@ -22,7 +22,8 @@
 - [x] /app/bazar, /app/sagar, /app/rokkha (mock)
 - [x] /dashboard/bazar, /dashboard/rokkha + module tabs on dashboards
 - [x] Module switcher on /app home
-- [ ] Team review of mock content (prices, ban periods, Halda details)
+- [x] Water Advisor page /app/water/plan (rules engine in src/lib/waterAdvisor.ts)
+- [ ] Team review of mock content (prices, ban periods, Halda details, water advisor rates vs DoF guide)
 
 ## Phase 1 — Backend core + engines
 - [ ] FastAPI + SQLModel + config + .env.example
@@ -80,3 +81,4 @@
 - 2026-11-29 — Claude Code — Finished desktop extension: verified /app routes, phone frame and FAB padding (already done by Antigravity); fixed /dashboard build crash (Leaflet now loaded client-side only); made feed numbers consistent (44 kg plan everywhere, voice demo now logs 22 kg meal); Bangla digits on feed multiplier header; removed unsourced "15–30%" stat from landing + README; masked mock phone numbers. `npm run build` passes (21 static pages). Not visually re-checked in browser; not deployed yet.
 - 2026-11-29 — Claude Code — Deployed to Vercel (project tnvr-6ds-projects/mitali) via CLI: https://mitali-rho.vercel.app. Fixed Vercel-only CSS build error by limiting Tailwind source scan to src/ (globals.css). GitHub auto-deploy not connected yet (Vercel GitHub app lacks repo access); redeploy with `npx vercel deploy --prod` from frontend/.
 - 2026-11-29 — Claude Code — Phase 0b: redesign (river-ink + turmeric) and Bazar/Sagar/Rokkha modules with buyer & authority dashboards, all mock. Build passes (26 pages). Checked landing, /app, /app/rokkha map, /dashboard/rokkha in browser.
+- 2026-11-29 — Claude Code — Added full water test + action plan (/app/water/plan): 10 parameters + weather + pond size → steps, product quantities, cost, supplier link. Rates/thresholds unreviewed.
