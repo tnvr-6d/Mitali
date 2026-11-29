@@ -34,10 +34,12 @@ interface Props {
   zones?: MapZone[];
   lines?: MapLine[];
   className?: string;
+  /** "satellite" uses Esri World Imagery tiles instead of OpenStreetMap. */
+  basemap?: "street" | "satellite";
 }
 
 /** Leaflet map that only loads in the browser (Leaflet needs `window`). */
-export function MockMap({ center, zoom, points = [], zones = [], lines = [], className = "h-64" }: Props) {
+export function MockMap({ center, zoom, points = [], zones = [], lines = [], className = "h-64", basemap = "street" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
 
@@ -50,10 +52,17 @@ export function MockMap({ center, zoom, points = [], zones = [], lines = [], cla
       if (cancelled || !ref.current || mapRef.current) return;
 
       map = L.map(ref.current, { center, zoom, scrollWheelZoom: false, attributionControl: true });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
-        maxZoom: 18,
-      }).addTo(map);
+      if (basemap === "satellite") {
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+          attribution: "Imagery &copy; Esri",
+          maxZoom: 19,
+        }).addTo(map);
+      } else {
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
+          maxZoom: 18,
+        }).addTo(map);
+      }
 
       for (const ln of lines) {
         L.polyline(ln.coords, { color: ln.color, weight: ln.weight ?? 4, opacity: 0.8 }).addTo(map);

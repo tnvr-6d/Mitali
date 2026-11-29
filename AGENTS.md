@@ -83,6 +83,19 @@ Rules for these modules:
 - `/app/water/plan` — full water test (temp, DO, pH, ammonia, nitrite, alkalinity, hardness, Secchi transparency, optional lab BOD/COD, water color, H2S smell, fish gasping) + tonight's weather + pond size → ordered action plan (এখনই / আজ রাতে / আগামী ৩ দিনে) with lime, zeolite, fertilizer (urea+TSP), aerator quantities for the pond, approximate cost and where to buy.
 - Logic is a deterministic rules engine in `frontend/src/lib/waterAdvisor.ts` (no LLM). All thresholds and per-decimal rates are `reviewed: false` and must be verified against DoF guidelines. It never recommends antibiotic/medicine doses. Phase 1 should move it to `backend/app/engines/water_advisor.py` with tests.
 
+## Platform features added in Phase 0c (all mock / rules-based)
+| Feature | Route | Logic |
+|---|---|---|
+| Satellite + weather auto water estimate (no typing) | `/app/water/plan` (default "স্বয়ংক্রিয়" mode) | `lib/waterEstimator.ts` — water temp from weather, plankton/color/transparency from Sentinel-2 index, dawn DO oxygen-budget model, ammonia from feed nitrogen + last test; confidence + "measure these 1–2 first" |
+| Rokkha for all rivers (Halda, Meghna, Padma, Jamuna, Karnaphuli, Buriganga, Turag, Teesta, Surma), sand mining & encroachment | `/app/rokkha` | `mock/rokkha.json` (rivers, incidents, sand satellite alerts) |
+| Authority login (separate) | `/admin/login` → `/dashboard/rokkha` (gated) | `lib/adminAuth.ts` — DEMO localStorage session; Phase 1 must replace with real JWT + roles |
+| Consumer marketplace with bidding | `/shop` | `mock/shop.json` — fixed-price + auction listings, cart, delivery slot, batched delivery fee |
+| Delivery batching | `/dashboard/delivery` | `lib/delivery.ts` — group by area, merge nearest groups within rider capacity, nearest-neighbour stops |
+| Farmer accounts: targets, cost/profit, orders & bids | `/app/farm` | inline mock |
+| New farmer: AI species advisor + pond lease listings | `/app/start` | `lib/speciesAdvisor.ts` (profiles `reviewed: false`) |
+| Export options (govt info + private buyers + checklist + group lot) | `/app/export` | inline; public bodies listed as information only |
+| News feed (feed/market prices, new breeds, nearby freezers, notices, weather) | `/app/news` | inline sample items |
+
 ## Design system — "নদী ও হলুদ" (River & Turmeric)
 - In `globals.css`, Tailwind `teal-*` is remapped to deep river-ink blue (primary) and `amber-*` to turmeric yellow (accent/CTAs). Keep using these class names.
 - Background cream `#FFF8EC`. Headings use Baloo Da 2 (`--font-baloo`), body Hind Siliguri.

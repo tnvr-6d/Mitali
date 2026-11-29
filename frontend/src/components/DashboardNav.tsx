@@ -3,12 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, Fish, LayoutDashboard, ShoppingBasket, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Fish, LayoutDashboard, ShoppingBasket, ShieldCheck, Bike } from "lucide-react";
 
 const TABS = [
   { href: "/dashboard", label: "খামার · ডিলার ও MFI", icon: Fish },
   { href: "/dashboard/bazar", label: "বাজার · ক্রেতা", icon: ShoppingBasket },
-  { href: "/dashboard/rokkha", label: "রক্ষা · কর্তৃপক্ষ", icon: ShieldCheck },
+  { href: "/dashboard/delivery", label: "ডেলিভারি · রাইডার", icon: Bike },
+  { href: "/dashboard/rokkha", label: "রক্ষা · কর্তৃপক্ষ (লগইন)", icon: ShieldCheck },
 ];
 
 export function DashboardNav() {

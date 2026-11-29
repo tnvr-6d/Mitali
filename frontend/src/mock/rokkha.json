@@ -1,24 +1,46 @@
 {
   "note_bn": "সব রিপোর্ট, অবস্থান ও পূর্বাভাস নমুনা তথ্য। কর্তৃপক্ষের সাথে আসল সংযোগ পাইলট চুক্তির পর হবে।",
   "river_bn": "হালদা নদী, চট্টগ্রাম",
+  "rivers": [
+    { "key": "halda", "name_bn": "হালদা", "district_bn": "চট্টগ্রাম", "center": [22.59, 91.81], "zoom": 11, "tag_bn": "প্রাকৃতিক মৎস্য প্রজননক্ষেত্র" },
+    { "key": "meghna", "name_bn": "মেঘনা", "district_bn": "চাঁদপুর", "center": [23.23, 90.64], "zoom": 10, "tag_bn": "ইলিশ অভয়াশ্রম" },
+    { "key": "padma", "name_bn": "পদ্মা", "district_bn": "শরীয়তপুর–মুন্সীগঞ্জ", "center": [23.42, 90.28], "zoom": 10, "tag_bn": "জাটকা রক্ষা" },
+    { "key": "jamuna", "name_bn": "যমুনা", "district_bn": "সিরাজগঞ্জ", "center": [24.45, 89.72], "zoom": 10, "tag_bn": "বালু উত্তোলন ঝুঁকি" },
+    { "key": "karnaphuli", "name_bn": "কর্ণফুলী", "district_bn": "চট্টগ্রাম", "center": [22.33, 91.84], "zoom": 12, "tag_bn": "শিল্প দূষণ" },
+    { "key": "buriganga", "name_bn": "বুড়িগঙ্গা", "district_bn": "ঢাকা", "center": [23.7, 90.4], "zoom": 12, "tag_bn": "দূষণ ও দখল" },
+    { "key": "turag", "name_bn": "তুরাগ", "district_bn": "ঢাকা–গাজীপুর", "center": [23.88, 90.36], "zoom": 12, "tag_bn": "দখল ও বর্জ্য" },
+    { "key": "teesta", "name_bn": "তিস্তা", "district_bn": "লালমনিরহাট", "center": [25.95, 89.3], "zoom": 10, "tag_bn": "বালু উত্তোলন" },
+    { "key": "surma", "name_bn": "সুরমা", "district_bn": "সিলেট", "center": [24.89, 91.87], "zoom": 11, "tag_bn": "পাথর-বালু উত্তোলন" }
+  ],
   "halda_line": [
     [22.78, 91.73], [22.72, 91.76], [22.66, 91.79], [22.6, 91.8], [22.55, 91.82], [22.5, 91.84], [22.46, 91.86], [22.41, 91.88]
   ],
   "report_types": [
-    { "key": "brood", "label_bn": "মা মাছ শিকার" },
+    { "key": "brood", "label_bn": "মা মাছ / জাটকা শিকার" },
     { "key": "net", "label_bn": "অবৈধ জাল (কারেন্ট জাল)" },
-    { "key": "sand", "label_bn": "বালু উত্তোলন" },
-    { "key": "pollution", "label_bn": "বিষ / দূষণ" },
+    { "key": "sand", "label_bn": "অবৈধ বালু উত্তোলন" },
+    { "key": "encroach", "label_bn": "নদী দখল / ভরাট" },
+    { "key": "pollution", "label_bn": "বিষ / শিল্প বর্জ্য" },
+    { "key": "flow", "label_bn": "বাঁধ দিয়ে প্রবাহ আটকানো" },
     { "key": "other", "label_bn": "অন্যান্য" }
   ],
   "incidents": [
-    { "id": "R-1042", "type_bn": "মা মাছ শিকার", "place_bn": "রামদাশ মুন্সির হাট", "lat": 22.56, "lon": 91.815, "time_bn": "আজ, ভোর ৪:১০", "status": "dispatched", "sent_to_bn": "উপজেলা মৎস্য অফিস, নৌ পুলিশ", "severity": "high" },
-    { "id": "R-1039", "type_bn": "অবৈধ জাল (কারেন্ট জাল)", "place_bn": "গড়দুয়ারা", "lat": 22.62, "lon": 91.8, "time_bn": "গতকাল, রাত ১১:৩০", "status": "resolved", "sent_to_bn": "উপজেলা মৎস্য অফিস", "severity": "medium" },
-    { "id": "R-1036", "type_bn": "বালু উত্তোলন", "place_bn": "মদুনাঘাট", "lat": 22.465, "lon": 91.858, "time_bn": "২৬ নভেম্বর", "status": "new", "sent_to_bn": "উপজেলা প্রশাসন", "severity": "medium" },
-    { "id": "R-1031", "type_bn": "বিষ / দূষণ", "place_bn": "নাজিরহাট", "lat": 22.7, "lon": 91.77, "time_bn": "২৪ নভেম্বর", "status": "resolved", "sent_to_bn": "পরিবেশ অধিদপ্তর", "severity": "high" }
+    { "id": "R-1042", "river": "halda", "type_bn": "মা মাছ শিকার", "place_bn": "রামদাশ মুন্সির হাট", "lat": 22.56, "lon": 91.815, "time_bn": "আজ, ভোর ৪:১০", "status": "dispatched", "sent_to_bn": "উপজেলা মৎস্য অফিস, নৌ পুলিশ", "severity": "high" },
+    { "id": "R-1039", "river": "halda", "type_bn": "অবৈধ জাল (কারেন্ট জাল)", "place_bn": "গড়দুয়ারা", "lat": 22.62, "lon": 91.8, "time_bn": "গতকাল, রাত ১১:৩০", "status": "resolved", "sent_to_bn": "উপজেলা মৎস্য অফিস", "severity": "medium" },
+    { "id": "R-1036", "river": "halda", "type_bn": "অবৈধ বালু উত্তোলন", "place_bn": "মদুনাঘাট", "lat": 22.465, "lon": 91.858, "time_bn": "২৬ নভেম্বর", "status": "new", "sent_to_bn": "উপজেলা প্রশাসন", "severity": "medium" },
+    { "id": "R-1031", "river": "halda", "type_bn": "বিষ / দূষণ", "place_bn": "নাজিরহাট", "lat": 22.7, "lon": 91.77, "time_bn": "২৪ নভেম্বর", "status": "resolved", "sent_to_bn": "পরিবেশ অধিদপ্তর", "severity": "high" },
+    { "id": "R-2011", "river": "meghna", "type_bn": "জাটকা শিকার", "place_bn": "মোহনপুর", "lat": 23.3, "lon": 90.62, "time_bn": "আজ, সকাল ৬:২০", "status": "new", "sent_to_bn": "উপজেলা মৎস্য অফিস, কোস্টগার্ড", "severity": "high" },
+    { "id": "R-2008", "river": "meghna", "type_bn": "অবৈধ বালু উত্তোলন", "place_bn": "চাঁদপুর সদর", "lat": 23.21, "lon": 90.64, "time_bn": "গতকাল", "status": "dispatched", "sent_to_bn": "জেলা প্রশাসন", "severity": "high" },
+    { "id": "R-2102", "river": "padma", "type_bn": "অবৈধ জাল (কারেন্ট জাল)", "place_bn": "নড়িয়া", "lat": 23.33, "lon": 90.4, "time_bn": "২৮ নভেম্বর", "status": "resolved", "sent_to_bn": "উপজেলা মৎস্য অফিস", "severity": "medium" },
+    { "id": "R-2203", "river": "jamuna", "type_bn": "অবৈধ বালু উত্তোলন", "place_bn": "কাজীপুর", "lat": 24.63, "lon": 89.68, "time_bn": "আজ, দুপুর ১২:০৫", "status": "new", "sent_to_bn": "উপজেলা প্রশাসন, নৌ পুলিশ", "severity": "high" },
+    { "id": "R-2309", "river": "karnaphuli", "type_bn": "শিল্প বর্জ্য", "place_bn": "কালুরঘাট", "lat": 22.4, "lon": 91.87, "time_bn": "২৭ নভেম্বর", "status": "dispatched", "sent_to_bn": "পরিবেশ অধিদপ্তর", "severity": "high" },
+    { "id": "R-2405", "river": "buriganga", "type_bn": "নদী দখল / ভরাট", "place_bn": "কামরাঙ্গীরচর", "lat": 23.715, "lon": 90.375, "time_bn": "২৬ নভেম্বর", "status": "new", "sent_to_bn": "জেলা প্রশাসন, নদী রক্ষা কর্তৃপক্ষ", "severity": "medium" },
+    { "id": "R-2501", "river": "turag", "type_bn": "নদী দখল / ভরাট", "place_bn": "টঙ্গী", "lat": 23.89, "lon": 90.38, "time_bn": "২৫ নভেম্বর", "status": "dispatched", "sent_to_bn": "জেলা প্রশাসন", "severity": "medium" },
+    { "id": "R-2607", "river": "teesta", "type_bn": "অবৈধ বালু উত্তোলন", "place_bn": "হাতীবান্ধা", "lat": 26.12, "lon": 89.13, "time_bn": "২৪ নভেম্বর", "status": "resolved", "sent_to_bn": "উপজেলা প্রশাসন", "severity": "medium" },
+    { "id": "R-2702", "river": "surma", "type_bn": "অবৈধ বালু উত্তোলন", "place_bn": "কোম্পানীগঞ্জ", "lat": 25.06, "lon": 91.77, "time_bn": "গতকাল", "status": "new", "sent_to_bn": "উপজেলা প্রশাসন", "severity": "high" }
   ],
   "spawning": {
-    "season_bn": "ডিম ছাড়ার মৌসুম সাধারণত চৈত্র–আষাঢ় (এপ্রিল–জুন)। নিচের পূর্বাভাস পরের মৌসুমের একটি নমুনা দিন।",
+    "season_bn": "হালদায় ডিম ছাড়ার মৌসুম সাধারণত চৈত্র–আষাঢ় (এপ্রিল–জুন)। নিচের পূর্বাভাস পরের মৌসুমের একটি নমুনা দিন।",
     "days": [
       { "day_bn": "সোম", "p": 12 },
       { "day_bn": "মঙ্গল", "p": 18 },
@@ -35,5 +57,13 @@
       "পানির তাপমাত্রা উপযুক্ত সীমায়"
     ],
     "action_bn": "বৃহস্পতিবার রাতে পাহারা বাড়ানো ও ডিম সংগ্রহকারীদের প্রস্তুত থাকার পরামর্শ।"
+  },
+  "sand": {
+    "title_bn": "বালু উত্তোলন নজরদারি (স্যাটেলাইট)",
+    "how_bn": "Sentinel-1 রাডার ও Sentinel-2 ছবিতে নদীর মাঝে নতুন ড্রেজার/বাল্কহেডের জমায়েত ও তীরের হঠাৎ পরিবর্তন ধরা পড়লে সতর্কতা যায়।",
+    "alerts": [
+      { "river": "jamuna", "place_bn": "কাজীপুরের কাছে", "change_bn": "৫ দিনে নদীর মাঝে ৭টি নতুন জাহাজ-আকৃতির বস্তু", "confidence": "medium" },
+      { "river": "surma", "place_bn": "কোম্পানীগঞ্জ", "change_bn": "তীরের ১৮০ মিটার অংশে মাটি সরানোর চিহ্ন", "confidence": "low" }
+    ]
   }
 }

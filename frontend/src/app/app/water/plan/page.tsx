@@ -13,7 +13,12 @@ import {
   ShoppingCart,
   ChevronDown,
   Info,
+  Satellite,
+  PencilLine,
+  Ruler,
 } from "lucide-react";
+import { MockMap } from "@/components/MockMap";
+import { estimateWater, type Confidence, type Source, type EstimatorInput } from "@/lib/waterEstimator";
 import { useApp } from "@/lib/i18n";
 import { toBanglaDigits } from "@/lib/format";
 import {
@@ -65,24 +70,41 @@ const WHEN_UI: Record<When, { label: string; icon: React.ElementType; cls: strin
   next3days: { label: "আগামী ৩ দিনে", icon: CalendarDays, cls: "bg-amber-400 text-teal-950" },
 };
 
-const DEMO: Record<string, string> = {
-  tempC: "31",
-  doMgL: "3.6",
-  ph: "6.6",
-  ammoniaMgL: "0.9",
-  nitriteMgL: "0.2",
-  alkalinityMgL: "60",
-  hardnessMgL: "90",
-  secchiCm: "18",
-  bodMgL: "",
-  codMgL: "",
+// Demo data sources (mock). Real: Open-Meteo, Sentinel-2, farm logs, past tests.
+const POND_LATLON: [number, number] = [24.5805, 90.3815];
+const EST_INPUT: EstimatorInput = {
+  weather: { dayMaxC: 31, nightMinC: WEATHER.nightTempC, cloudPct: WEATHER.cloudPct, windMs: WEATHER.windMs },
+  pond: { areaDecimal: POND.areaDecimal, depthFt: POND.depthFt },
+  satellite: { passDate: "২৮ নভেম্বর", daysAgo: 2, cloudFreePct: 85, chlorophyllIndex: 0.72, turbidityIndex: 0.2 },
+  past: { daysAgo: 3, ph: 6.6, ammoniaMgL: 0.9, nitriteMgL: 0.2, alkalinityMgL: 60, hardnessMgL: 90 },
+  farm: { biomassKg: 2293, feedKgYesterday: 63, feedProteinPct: 28 },
+};
+const AUTO = estimateWater(EST_INPUT);
+const DEMO: Record<string, string> = Object.fromEntries(
+  Object.entries(AUTO.input)
+    .filter(([, v]) => typeof v === "number")
+    .map(([k, v]) => [k, String(v)])
+);
+
+const CONF_UI: Record<Confidence, { cls: string; label: string }> = {
+  high: { cls: "bg-emerald-100 text-emerald-800", label: "নির্ভরযোগ্য" },
+  medium: { cls: "bg-amber-100 text-amber-800", label: "মোটামুটি" },
+  low: { cls: "bg-slate-200 text-slate-700", label: "আনুমানিক" },
+};
+const SOURCE_LABEL: Record<Source, string> = {
+  satellite: "স্যাটেলাইট",
+  weather: "আবহাওয়া",
+  farm_log: "খামারের লগ",
+  past_test: "আগের পরীক্ষা",
+  model: "মডেল",
 };
 
 export default function WaterPlanPage() {
   const { useBanglaDigits } = useApp();
   const bd = (v: string | number) => (useBanglaDigits ? toBanglaDigits(v) : String(v));
   const [vals, setVals] = useState<Record<string, string>>(DEMO);
-  const [color, setColor] = useState<WaterColor | undefined>("dark_green");
+  const [mode, setMode] = useState<"auto" | "manual">("auto");
+  const [color, setColor] = useState<WaterColor | undefined>(AUTO.input.color);
   const [smell, setSmell] = useState(false);
   const [gasping, setGasping] = useState(false);
   const [showLab, setShowLab] = useState(false);
@@ -120,7 +142,7 @@ export default function WaterPlanPage() {
         <Link href="/app/water" className="inline-flex items-center gap-1 text-xs font-bold text-teal-800">
           <ArrowLeft className="w-4 h-4" /> পানির পাতা
         </Link>
-        <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">নমুনা মান দেওয়া আছে</span>
+        <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">ডেমো তথ্য</span>
       </div>
 
       <div className="relative overflow-hidden rounded-3xl p-4 bg-teal-900 text-white">
@@ -136,7 +158,95 @@ export default function WaterPlanPage() {
         </div>
       </div>
 
+      {/* Mode switch */}
+      <div className="grid grid-cols-2 gap-1 bg-white border border-slate-200 rounded-2xl p-1">
+        {[
+          { k: "auto" as const, label: "স্বয়ংক্রিয় (কিছু লিখতে হবে না)", icon: Satellite },
+          { k: "manual" as const, label: "নিজে মেপে দিন", icon: PencilLine },
+        ].map((m) => {
+          const Icon = m.icon;
+          return (
+            <button
+              key={m.k}
+              type="button"
+              onClick={() => {
+                setMode(m.k);
+                setPlanned(false);
+              }}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-[11px] font-extrabold ${
+                mode === m.k ? "bg-teal-900 text-amber-300" : "text-slate-600"
+              }`}
+            >
+              <Icon className="w-4 h-4" /> {m.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {mode === "auto" && (
+        <div className="bg-white rounded-3xl border border-slate-200 p-4 space-y-3">
+          <p className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <Satellite className="w-5 h-5 text-sky-700" /> স্যাটেলাইট, আবহাওয়া ও আগের তথ্য থেকে অনুমান
+          </p>
+          <MockMap
+            className="h-44"
+            basemap="satellite"
+            center={POND_LATLON}
+            zoom={17}
+            zones={[{ lat: POND_LATLON[0], lon: POND_LATLON[1], radiusMeters: 22, color: "#ffc41f", popupHtml: "বড় পুকুর (নমুনা অবস্থান)" }]}
+          />
+          <p className="text-[11px] text-slate-600">
+            Sentinel-2 ছবি: {EST_INPUT.satellite.passDate} ({bd(EST_INPUT.satellite.daysAgo)} দিন আগে), {bd(EST_INPUT.satellite.cloudFreePct)}% মেঘমুক্ত · পানির রঙ:{" "}
+            <b>{COLORS.find((c) => c.key === AUTO.input.color)?.label}</b>
+          </p>
+          <div className="space-y-2">
+            {AUTO.estimates.map((e) => (
+              <div key={e.key} className="rounded-2xl border border-slate-200 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-slate-900">{e.label}</span>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${CONF_UI[e.confidence].cls}`}>
+                    {CONF_UI[e.confidence].label}
+                  </span>
+                </div>
+                <div className="text-sm font-extrabold text-teal-950">
+                  ~{bd(e.value)} <span className="text-[10px] font-semibold text-slate-500">{e.unit}</span>
+                  {e.low !== e.high && (
+                    <span className="text-[10px] font-semibold text-slate-500">
+                      {" "}
+                      (সম্ভাব্য {bd(e.low)}–{bd(e.high)})
+                    </span>
+                  )}
+                </div>
+                <p className="text-[10px] text-slate-500 mt-0.5">{bd(e.how)}</p>
+                <div className="flex flex-wrap gap-1 mt-1.5">
+                  {e.sources.map((src) => (
+                    <span key={src} className="px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-800 text-[9px] font-bold">
+                      {SOURCE_LABEL[src]}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 space-y-1">
+            <p className="text-xs font-extrabold text-teal-950 flex items-center gap-1.5">
+              <Ruler className="w-4 h-4" /> প্ল্যান নিশ্চিত করতে শুধু এগুলো মাপুন
+            </p>
+            {AUTO.measureFirst.map((m) => (
+              <p key={m} className="text-[11px] text-slate-700">• {m}</p>
+            ))}
+            <button type="button" onClick={() => setMode("manual")} className="text-[11px] font-extrabold text-teal-800 underline">
+              মাপ দিয়ে সংশোধন করুন
+            </button>
+          </div>
+          <p className="text-[10px] text-slate-400">
+            স্যাটেলাইট সরাসরি অক্সিজেন, pH বা অ্যামোনিয়া মাপতে পারে না — এগুলো আবহাওয়া, শ্যাওলা ও খাবারের হিসাব থেকে অনুমান।
+          </p>
+        </div>
+      )}
+
       {/* Inputs */}
+      {mode === "manual" && (
       <div className="bg-white rounded-3xl border border-slate-200 p-4 space-y-4">
         <p className="text-sm font-extrabold text-slate-900">যা মাপতে পেরেছেন দিন (সব লাগবে না)</p>
         <div className="grid grid-cols-2 gap-2.5">
@@ -218,6 +328,7 @@ export default function WaterPlanPage() {
           ))}
         </div>
       </div>
+      )}
 
       {/* Weather context */}
       <div className="bg-white rounded-3xl border border-slate-200 p-4 space-y-2">
@@ -251,6 +362,11 @@ export default function WaterPlanPage() {
 
       {planned && (
         <>
+          {mode === "auto" && (
+            <div className="rounded-2xl bg-sky-50 border border-sky-200 p-3 text-[11px] text-sky-900">
+              এই প্ল্যান <b>আনুমানিক তথ্যে</b> তৈরি। নিশ্চিত হতে মাপুন: {AUTO.measureFirst.join(", ")}।
+            </div>
+          )}
           {/* Parameter status */}
           <div className="bg-white rounded-3xl border border-slate-200 p-4 space-y-2">
             <p className="text-sm font-extrabold text-slate-900">পানির মানের অবস্থা</p>

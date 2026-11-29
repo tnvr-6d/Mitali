@@ -25,6 +25,18 @@
 - [x] Water Advisor page /app/water/plan (rules engine in src/lib/waterAdvisor.ts)
 - [ ] Team review of mock content (prices, ban periods, Halda details, water advisor rates vs DoF guide)
 
+## Phase 0c — Platform expansion (mock)
+- [x] Satellite/weather/past-data auto mode for water advisor
+- [x] Rokkha: 9 rivers, sand-mining satellite alerts, encroachment reports
+- [x] Separate authority login + gated authority dashboard (demo session)
+- [x] Consumer shop (/shop) with bidding and checkout
+- [x] Delivery batching dashboard
+- [x] Farmer accounts page (targets, P&L, orders/bids)
+- [x] New-farmer species advisor + lease listings
+- [x] Export options page
+- [x] News feed
+- [ ] Team review: species economics, export bodies/incentives, river incident realism
+
 ## Phase 1 — Backend core + engines
 - [ ] FastAPI + SQLModel + config + .env.example
 - [ ] Data model
@@ -82,3 +94,4 @@
 - 2026-11-29 — Claude Code — Deployed to Vercel (project tnvr-6ds-projects/mitali) via CLI: https://mitali-rho.vercel.app. Fixed Vercel-only CSS build error by limiting Tailwind source scan to src/ (globals.css). GitHub auto-deploy not connected yet (Vercel GitHub app lacks repo access); redeploy with `npx vercel deploy --prod` from frontend/.
 - 2026-11-29 — Claude Code — Phase 0b: redesign (river-ink + turmeric) and Bazar/Sagar/Rokkha modules with buyer & authority dashboards, all mock. Build passes (26 pages). Checked landing, /app, /app/rokkha map, /dashboard/rokkha in browser.
 - 2026-11-29 — Claude Code — Added full water test + action plan (/app/water/plan): 10 parameters + weather + pond size → steps, product quantities, cost, supplier link. Rates/thresholds unreviewed.
+- 2026-11-30 — Claude Code — Phase 0c: auto water estimate (satellite/weather/logs), multi-river Rokkha + authority login, /shop with bidding, delivery batching, farm accounts, start-farming advisor + leases, export, news. Build passes (34 pages); checked admin gate/login, shop checkout, delivery routes, water auto mode in browser.

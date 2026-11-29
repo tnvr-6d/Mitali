@@ -1,0 +1,43 @@
+{
+  "note_bn": "সব বিক্রেতা, দাম, বিড ও ডেলিভারি নমুনা তথ্য।",
+  "listings": [
+    { "id": "L1", "seller_bn": "রহিম মিয়া", "seller_type": "pond", "place_bn": "ত্রিশাল, ময়মনসিংহ", "species_bn": "পাঙ্গাস", "size_bn": "৮০০ গ্রাম–১ কেজি", "kg_available": 450, "price_per_kg": 175, "mode": "fixed", "trace": 92, "fresh_bn": "আজ সকালে ধরা হবে", "img": "🐟" },
+    { "id": "L2", "seller_bn": "সালমা বেগম", "seller_type": "pond", "place_bn": "ভালুকা, ময়মনসিংহ", "species_bn": "রুই", "size_bn": "১.৫–২ কেজি", "kg_available": 120, "price_per_kg": 340, "mode": "bid", "bid_floor": 300, "top_bid": 325, "bids": 6, "ends_bn": "৩ ঘণ্টা বাকি", "trace": 88, "fresh_bn": "অর্ডার পেলে ধরা হবে", "img": "🐠" },
+    { "id": "L3", "seller_bn": "জেলে সমিতি, চাঁদপুর", "seller_type": "river", "place_bn": "মেঘনা, চাঁদপুর", "species_bn": "ইলিশ", "size_bn": "৮০০ গ্রাম–১ কেজি", "kg_available": 80, "price_per_kg": 1450, "mode": "bid", "bid_floor": 1350, "top_bid": 1420, "bids": 14, "ends_bn": "১ ঘণ্টা বাকি", "trace": 80, "fresh_bn": "আজ ভোরে ধরা", "img": "🐟" },
+    { "id": "L4", "seller_bn": "নাসির হোসেন", "seller_type": "pond", "place_bn": "ফুলবাড়িয়া, ময়মনসিংহ", "species_bn": "তেলাপিয়া", "size_bn": "৩০০–৪০০ গ্রাম", "kg_available": 200, "price_per_kg": 210, "mode": "fixed", "trace": 95, "fresh_bn": "জ্যান্ত সরবরাহ", "img": "🐟" },
+    { "id": "L5", "seller_bn": "এফবি মায়ের দোয়া", "seller_type": "sea", "place_bn": "মহিপুর, কুয়াকাটা", "species_bn": "রূপচাঁদা", "size_bn": "৩০০–৪০০ গ্রাম", "kg_available": 60, "price_per_kg": 980, "mode": "fixed", "trace": 74, "fresh_bn": "বরফে সংরক্ষিত, গতকাল ধরা", "img": "🐡" },
+    { "id": "L6", "seller_bn": "করিম উদ্দিন", "seller_type": "pond", "place_bn": "মুক্তাগাছা, ময়মনসিংহ", "species_bn": "শিং", "size_bn": "১২–১৫টি/কেজি", "kg_available": 70, "price_per_kg": 520, "mode": "bid", "bid_floor": 460, "top_bid": 480, "bids": 3, "ends_bn": "৫ ঘণ্টা বাকি", "trace": 90, "fresh_bn": "জ্যান্ত সরবরাহ", "img": "🐟" }
+  ],
+  "areas": [
+    { "key": "mirpur", "name_bn": "মিরপুর", "lat": 23.806, "lon": 90.368 },
+    { "key": "dhanmondi", "name_bn": "ধানমন্ডি", "lat": 23.746, "lon": 90.374 },
+    { "key": "uttara", "name_bn": "উত্তরা", "lat": 23.874, "lon": 90.4 },
+    { "key": "badda", "name_bn": "বাড্ডা", "lat": 23.78, "lon": 90.426 },
+    { "key": "jatrabari", "name_bn": "যাত্রাবাড়ী", "lat": 23.71, "lon": 90.434 }
+  ],
+  "slots_bn": ["আজ বিকাল ৪–৬টা", "আজ সন্ধ্যা ৭–৯টা", "কাল সকাল ৮–১০টা"],
+  "delivery": {
+    "hub_bn": "মিতালি হাব, যাত্রাবাড়ী (নমুনা)",
+    "hub": [23.715, 90.43],
+    "riders": [
+      { "id": "R1", "name_bn": "রাইডার শাকিল", "color": "#0d3c52" },
+      { "id": "R2", "name_bn": "রাইডার মিঠু", "color": "#c98f00" },
+      { "id": "R3", "name_bn": "রাইডার জসিম", "color": "#be123c" },
+      { "id": "R4", "name_bn": "রাইডার রুবেল", "color": "#15803d" }
+    ],
+    "orders": [
+      { "id": "O-501", "area": "mirpur", "addr_bn": "মিরপুর ১০", "kg": 3, "lat": 23.807, "lon": 90.368 },
+      { "id": "O-502", "area": "mirpur", "addr_bn": "মিরপুর ২", "kg": 2, "lat": 23.81, "lon": 90.36 },
+      { "id": "O-503", "area": "mirpur", "addr_bn": "পল্লবী", "kg": 5, "lat": 23.826, "lon": 90.364 },
+      { "id": "O-504", "area": "dhanmondi", "addr_bn": "ধানমন্ডি ২৭", "kg": 2, "lat": 23.756, "lon": 90.375 },
+      { "id": "O-505", "area": "dhanmondi", "addr_bn": "জিগাতলা", "kg": 1.5, "lat": 23.739, "lon": 90.377 },
+      { "id": "O-506", "area": "uttara", "addr_bn": "উত্তরা সেক্টর ৭", "kg": 4, "lat": 23.869, "lon": 90.398 },
+      { "id": "O-507", "area": "uttara", "addr_bn": "উত্তরা সেক্টর ১১", "kg": 2.5, "lat": 23.878, "lon": 90.392 },
+      { "id": "O-508", "area": "badda", "addr_bn": "উত্তর বাড্ডা", "kg": 3, "lat": 23.785, "lon": 90.427 },
+      { "id": "O-509", "area": "badda", "addr_bn": "রামপুরা", "kg": 2, "lat": 23.762, "lon": 90.421 },
+      { "id": "O-510", "area": "jatrabari", "addr_bn": "যাত্রাবাড়ী চৌরাস্তা", "kg": 6, "lat": 23.71, "lon": 90.433 },
+      { "id": "O-511", "area": "jatrabari", "addr_bn": "শনির আখড়া", "kg": 2, "lat": 23.703, "lon": 90.45 },
+      { "id": "O-512", "area": "dhanmondi", "addr_bn": "কলাবাগান", "kg": 1, "lat": 23.751, "lon": 90.383 }
+    ]
+  }
+}

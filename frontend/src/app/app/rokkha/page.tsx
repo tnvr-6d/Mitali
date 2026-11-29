@@ -9,27 +9,52 @@ import { formatNum } from "@/lib/format";
 import data from "@/mock/rokkha.json";
 import { STATUS_STYLE, SEVERITY_COLOR } from "@/lib/rokkha";
 
-type Tab = "report" | "map" | "spawn";
+type Tab = "report" | "map" | "sand" | "spawn";
 
 export default function RokkhaPage() {
   const { useBanglaDigits } = useApp();
   const n = (v: number, d = 0) => formatNum(v, { decimals: d, useBanglaDigits });
   const [tab, setTab] = useState<Tab>("report");
+  const [riverKey, setRiverKey] = useState("halda");
   const [type, setType] = useState<string>("brood");
   const [photo, setPhoto] = useState(false);
   const [anon, setAnon] = useState(true);
   const [sent, setSent] = useState(false);
   const s = data.spawning;
   const peak = Math.max(...s.days.map((d) => d.p));
+  const river = data.rivers.find((r) => r.key === riverKey) ?? data.rivers[0];
+  const incidents = data.incidents.filter((i) => i.river === riverKey);
 
   return (
     <div className="space-y-4">
       <ModuleHeader
         icon={ShieldCheck}
         title="মিতালি রক্ষা"
-        subtitle={`${data.river_bn} · মা মাছ ও নদী রক্ষায় নাগরিক রিপোর্ট`}
+        subtitle={`${river.name_bn} নদী, ${river.district_bn} · ${river.tag_bn}`}
         tone="bg-rose-900 text-white"
       />
+
+      <div>
+        <p className="text-[11px] font-bold text-slate-600 mb-1.5 px-1">নদী বেছে নিন</p>
+        <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+          {data.rivers.map((r) => {
+            const count = data.incidents.filter((i) => i.river === r.key && i.status !== "resolved").length;
+            return (
+              <button
+                key={r.key}
+                type="button"
+                onClick={() => setRiverKey(r.key)}
+                className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${
+                  riverKey === r.key ? "bg-rose-900 text-white border-rose-900" : "bg-white text-slate-700 border-slate-200"
+                }`}
+              >
+                {r.name_bn}
+                {count > 0 && <span className="ml-1 text-[10px] text-amber-500">●{n(count)}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <PillTabs<Tab>
         active={tab}
@@ -37,7 +62,8 @@ export default function RokkhaPage() {
         tabs={[
           { key: "report", label: "রিপোর্ট করুন" },
           { key: "map", label: "ঘটনার ম্যাপ" },
-          { key: "spawn", label: "ডিম ছাড়ার পূর্বাভাস" },
+          { key: "sand", label: "বালু নজরদারি" },
+          { key: "spawn", label: "ডিম ছাড়ার পূর্বাভাস (হালদা)" },
         ]}
       />
 
@@ -74,7 +100,7 @@ export default function RokkhaPage() {
 
           <div className="flex items-center gap-2 bg-slate-50 rounded-2xl p-3 text-xs text-slate-700">
             <MapPin className="w-4 h-4 text-rose-700 shrink-0" />
-            অবস্থান স্বয়ংক্রিয়: রামদাশ মুন্সির হাটের কাছে, হালদা (নমুনা GPS)
+            অবস্থান স্বয়ংক্রিয়: {river.name_bn} নদী, {river.district_bn} (নমুনা GPS)
           </div>
 
           <label className="flex items-center justify-between gap-3 bg-slate-50 rounded-2xl p-3 cursor-pointer">
@@ -123,11 +149,12 @@ export default function RokkhaPage() {
       {tab === "map" && (
         <div className="space-y-3">
           <MockMap
+            key={riverKey}
             className="h-72"
-            center={[22.59, 91.81]}
-            zoom={11}
-            lines={[{ coords: data.halda_line as [number, number][], color: "#226d8c", weight: 5 }]}
-            points={data.incidents.map((i) => ({
+            center={river.center as [number, number]}
+            zoom={river.zoom}
+            lines={riverKey === "halda" ? [{ coords: data.halda_line as [number, number][], color: "#226d8c", weight: 5 }] : []}
+            points={incidents.map((i) => ({
               lat: i.lat,
               lon: i.lon,
               color: SEVERITY_COLOR[i.severity],
@@ -135,7 +162,10 @@ export default function RokkhaPage() {
               popupHtml: `<b>${i.type_bn}</b><br/>${i.place_bn} · ${i.time_bn}<br/>${STATUS_STYLE[i.status].label}`,
             }))}
           />
-          {data.incidents.map((i) => (
+          {incidents.length === 0 && (
+            <p className="text-xs text-slate-500 text-center py-4">এই নদীতে এই সপ্তাহে কোনো রিপোর্ট নেই।</p>
+          )}
+          {incidents.map((i) => (
             <div key={i.id} className="bg-white rounded-2xl border border-slate-200 p-3.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -151,6 +181,42 @@ export default function RokkhaPage() {
               <p className="text-[11px] text-slate-600 mt-1.5">প্রাপক: {i.sent_to_bn}</p>
             </div>
           ))}
+        </div>
+      )}
+
+      {tab === "sand" && (
+        <div className="space-y-3">
+          <div className="bg-white rounded-3xl border border-slate-200 p-4 space-y-2">
+            <p className="text-sm font-extrabold text-slate-900">{data.sand.title_bn}</p>
+            <p className="text-[11px] text-slate-600">{data.sand.how_bn}</p>
+          </div>
+          {data.sand.alerts.map((a) => {
+            const r = data.rivers.find((x) => x.key === a.river);
+            return (
+              <div key={a.place_bn} className="bg-white rounded-2xl border border-amber-200 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-extrabold text-slate-900">
+                    {r?.name_bn} · {a.place_bn}
+                  </p>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">
+                    {a.confidence === "medium" ? "মোটামুটি নিশ্চিত" : "যাচাই দরকার"}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-600 mt-1">{a.change_bn}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRiverKey(a.river);
+                    setTab("report");
+                    setType("sand");
+                  }}
+                  className="mt-2 text-[11px] font-extrabold text-rose-800"
+                >
+                  স্থানীয়ভাবে নিশ্চিত করে রিপোর্ট করুন →
+                </button>
+              </div>
+            );
+          })}
         </div>
       )}
 

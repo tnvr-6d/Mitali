@@ -21,6 +21,11 @@ import {
   ShoppingBasket,
   Anchor,
   ShieldCheck,
+  Calculator,
+  Sprout,
+  Plane,
+  Newspaper,
+  FlaskConical,
 } from "lucide-react";
 import { api, FarmerProfile, FeedData, OxygenData } from "@/lib/api";
 import { useApp } from "@/lib/i18n";
@@ -98,6 +103,29 @@ export default function HomePage() {
               }`}
             >
               <Icon className="w-5 h-5" />
+              {m.label}
+            </Link>
+          );
+        })}
+      </div>
+
+      {/* Services */}
+      <div className="grid grid-cols-5 gap-1.5">
+        {[
+          { href: "/app/farm", label: "আমার হিসাব", icon: Calculator },
+          { href: "/app/water/plan", label: "পানি পরীক্ষা", icon: FlaskConical },
+          { href: "/app/start", label: "নতুন চাষ", icon: Sprout },
+          { href: "/app/export", label: "রপ্তানি", icon: Plane },
+          { href: "/app/news", label: "খবর", icon: Newspaper },
+        ].map((m) => {
+          const Icon = m.icon;
+          return (
+            <Link
+              key={m.href}
+              href={m.href}
+              className="rounded-2xl py-2 flex flex-col items-center gap-1 text-[10px] font-bold text-slate-700 bg-white border border-slate-200 hover:border-amber-400 tap-target"
+            >
+              <Icon className="w-4 h-4 text-teal-800" />
               {m.label}
             </Link>
           );

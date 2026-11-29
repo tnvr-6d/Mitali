@@ -17,6 +17,7 @@ import {
   LayoutDashboard,
   Wind,
   Sparkles,
+  Newspaper,
 } from "lucide-react";
 import { useApp } from "@/lib/i18n";
 import { VoiceModal } from "@/components/VoiceModal";
@@ -112,6 +113,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     ))}
                   </select>
 
+                  <Link
+                    href="/app/news"
+                    aria-label="খবর"
+                    className="w-10 h-10 rounded-xl bg-teal-700/70 hover:bg-teal-700 flex items-center justify-center"
+                  >
+                    <Newspaper className="w-5 h-5" />
+                  </Link>
                   <Link
                     href="/app/alerts"
                     aria-label={t("home.alertsLink")}

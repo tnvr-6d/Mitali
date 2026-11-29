@@ -92,6 +92,20 @@ export default function LandingPage() {
               {bn ? "English" : "বাংলা"}
             </button>
             <Link
+              href="/shop"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-teal-800 hover:bg-teal-50"
+            >
+              <ShoppingBasket className="w-4 h-4" />
+              {bn ? "মাছ কিনুন" : "Buy Fish"}
+            </Link>
+            <Link
+              href="/admin/login"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-teal-800 hover:bg-teal-50"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              {bn ? "প্রশাসন লগইন" : "Authority Login"}
+            </Link>
+            <Link
               href="/dashboard"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-teal-800 border border-teal-200 hover:bg-teal-50"
             >
@@ -142,6 +156,13 @@ export default function LandingPage() {
               >
                 <LayoutDashboard className="w-5 h-5" />
                 {bn ? "B2B ড্যাশবোর্ড দেখুন" : "View B2B Dashboard"}
+              </Link>
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-white/10 text-white font-bold text-base border border-white/20 hover:bg-white/20"
+              >
+                <ShoppingBasket className="w-5 h-5" />
+                {bn ? "ক্রেতা হিসেবে মাছ কিনুন" : "Buy Fish as a Customer"}
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap justify-center gap-2">
