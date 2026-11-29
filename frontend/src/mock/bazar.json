@@ -1,0 +1,38 @@
+{
+  "note_bn": "সব ক্রেতা, সাপ্লায়ার ও দাম নমুনা তথ্য। কোনো প্রতিষ্ঠানের সাথে অংশীদারিত্ব বোঝায় না।",
+  "my_ready_stock": { "pond_bn": "বড় পুকুর (পাঙ্গাস)", "ready_in_days": 18, "est_kg": 2900, "avg_size_g": 850, "trace_score": 92 },
+  "demands": [
+    { "id": "d1", "buyer_bn": "সুপারশপ চেইন", "city_bn": "ঢাকা", "type_bn": "সুপারশপ", "species_bn": "পাঙ্গাস", "size_bn": "৮০০ গ্রাম–১.২ কেজি", "qty_kg": 2000, "price_per_kg": 165, "needed_by_bn": "১৮ ডিসেম্বর", "needs_trace": true, "match": 94 },
+    { "id": "d2", "buyer_bn": "অনলাইন গ্রোসারি", "city_bn": "ঢাকা", "type_bn": "অনলাইন", "species_bn": "পাঙ্গাস", "size_bn": "৭০০ গ্রাম+", "qty_kg": 600, "price_per_kg": 170, "needed_by_bn": "প্রতি সপ্তাহে", "needs_trace": true, "match": 88 },
+    { "id": "d3", "buyer_bn": "রেস্টুরেন্ট চেইন", "city_bn": "চট্টগ্রাম", "type_bn": "হোরেকা", "species_bn": "তেলাপিয়া", "size_bn": "৩০০–৪০০ গ্রাম", "qty_kg": 400, "price_per_kg": 210, "needed_by_bn": "২৫ ডিসেম্বর", "needs_trace": false, "match": 61 },
+    { "id": "d4", "buyer_bn": "আড়তদার", "city_bn": "যাত্রাবাড়ী, ঢাকা", "type_bn": "আড়ত", "species_bn": "পাঙ্গাস", "size_bn": "যেকোনো", "qty_kg": 5000, "price_per_kg": 150, "needed_by_bn": "যেকোনো দিন", "needs_trace": false, "match": 79 }
+  ],
+  "suppliers": [
+    { "id": "s1", "name_bn": "নিরাপদ পোনা হ্যাচারি", "kind_bn": "পোনা", "item_bn": "পাঙ্গাস পোনা (৩–৪ ইঞ্চি)", "price_bn": "৳২.৫/পিস", "stock_bn": "৫০,০০০+ মজুদ", "distance_km": 12, "rating": 4.7, "verified": true },
+    { "id": "s2", "name_bn": "ত্রিশাল ফিড ডিলার", "kind_bn": "খাবার", "item_bn": "ভাসমান ফিড (গ্রোয়ার)", "price_bn": "৳১,৫৫০/বস্তা", "stock_bn": "১২০ বস্তা", "distance_km": 3, "rating": 4.4, "verified": true },
+    { "id": "s3", "name_bn": "মৎস্য ওষুধ ঘর", "kind_bn": "ওষুধ ও চুন", "item_bn": "পাথুরে চুন, জিওলাইট", "price_bn": "৳২৫/কেজি থেকে", "stock_bn": "পর্যাপ্ত", "distance_km": 5, "rating": 4.1, "verified": false },
+    { "id": "s4", "name_bn": "অ্যাকুয়া যন্ত্রপাতি", "kind_bn": "এয়ারেটর", "item_bn": "প্যাডেল হুইল এয়ারেটর (১ HP)", "price_bn": "ভাড়া ৳৩০০/রাত", "stock_bn": "৩টি খালি", "distance_km": 9, "rating": 4.6, "verified": true }
+  ],
+  "cold_storage": {
+    "depot_bn": "ময়মনসিংহ মাছ ডিপো (নমুনা)",
+    "capacity_kg": 20000,
+    "used_kg": 13450,
+    "ice_need_kg_today": 3200,
+    "lots": [
+      { "id": "L-118", "species_bn": "পাঙ্গাস", "kg": 4200, "in_hours": 30, "temp_c": 1.5, "risk": "low", "action_bn": "কাল সকালে পাঠান" },
+      { "id": "L-121", "species_bn": "রুই", "kg": 1800, "in_hours": 52, "temp_c": 3.8, "risk": "high", "action_bn": "আজই বিক্রি করুন, বরফ বাড়ান" },
+      { "id": "L-124", "species_bn": "তেলাপিয়া", "kg": 2650, "in_hours": 12, "temp_c": 1.2, "risk": "low", "action_bn": "স্বাভাবিক" },
+      { "id": "L-125", "species_bn": "চিংড়ি (গলদা)", "kg": 900, "in_hours": 20, "temp_c": 2.6, "risk": "medium", "action_bn": "তাপমাত্রা ১–২°সে রাখুন" }
+    ]
+  },
+  "export": {
+    "batch_bn": "গলদা চিংড়ি — ব্যাচ #G-2026-07 (নমুনা)",
+    "checks": [
+      { "label_bn": "খামার থেকে ডিপো পর্যন্ত ট্রেসেবিলিটি রেকর্ড", "ok": true },
+      { "label_bn": "ওষুধ ব্যবহারের লগ ও প্রত্যাহারকাল (withdrawal) পূর্ণ", "ok": true },
+      { "label_bn": "খাবারের ব্যাচ ও উৎস রেকর্ড", "ok": true },
+      { "label_bn": "অবশিষ্টাংশ (residue) ল্যাব পরীক্ষা", "ok": false },
+      { "label_bn": "কোল্ড চেইন তাপমাত্রা লগ", "ok": true }
+    ]
+  }
+}

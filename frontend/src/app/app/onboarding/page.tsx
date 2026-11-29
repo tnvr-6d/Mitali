@@ -31,7 +31,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0FDF9] p-4 pb-10">
+    <div className="min-h-screen bg-[#FFF8EC] p-4 pb-10">
       <div className="flex items-center gap-2 mb-4">
         <Link
           href="/app/login"

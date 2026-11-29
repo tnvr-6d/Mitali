@@ -18,7 +18,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-800 via-teal-700 to-[#F0FDF9] flex flex-col justify-between p-5">
+    <div className="min-h-screen bg-gradient-to-b from-teal-900 via-teal-800 to-[#FFF8EC] flex flex-col justify-between p-5">
       <div className="flex justify-end">
         <button
           type="button"

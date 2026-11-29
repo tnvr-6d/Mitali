@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     farmerMock.ponds.find((p) => p.id === selectedPondId) ?? farmerMock.ponds[0];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-950 via-teal-900 to-emerald-950 lg:py-8 lg:px-6 flex items-center justify-center">
+    <div className="min-h-screen bg-teal-950 net-pattern lg:py-8 lg:px-6 flex items-center justify-center">
       <div className="w-full max-w-[1220px] flex items-center justify-center gap-8">
         {/* Left Callouts (Desktop >= 1024px) */}
         <aside className="hidden lg:flex flex-col gap-4 w-72 shrink-0 text-white">
@@ -75,18 +75,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Center Phone Frame on lg+, Fullscreen on Mobile */}
-        <div className="w-full lg:w-[396px] lg:h-[812px] lg:rounded-[48px] lg:border-[12px] lg:border-slate-900 lg:shadow-[0_25px_70px_rgba(0,0,0,0.55)] bg-[#F0FDF9] flex flex-col relative overflow-hidden min-h-screen lg:min-h-0">
+        <div className="w-full lg:w-[396px] lg:h-[812px] lg:rounded-[48px] lg:border-[12px] lg:border-slate-900 lg:shadow-[0_25px_70px_rgba(0,0,0,0.55)] bg-[#FFF8EC] flex flex-col relative overflow-hidden min-h-screen lg:min-h-0">
           {/* Phone Notch (Desktop only) */}
           <div className="hidden lg:flex justify-center pt-2 pb-1 bg-teal-800 shrink-0">
             <div className="w-24 h-4 rounded-full bg-slate-950/90" />
           </div>
 
           {!hideChrome && (
-            <header className="sticky top-0 z-30 bg-teal-800 text-white px-3.5 py-2.5 shadow-sm shrink-0">
+            <header className="sticky top-0 z-30 bg-teal-800 net-pattern text-white px-3.5 py-2.5 shadow-sm shrink-0">
               <div className="flex items-center justify-between gap-2">
                 <Link href="/app" className="flex items-center gap-2 min-w-0">
-                  <span className="w-9 h-9 rounded-xl bg-teal-600/80 flex items-center justify-center shrink-0">
-                    <Fish className="w-5 h-5 text-white" />
+                  <span className="w-9 h-9 rounded-xl bg-amber-400 text-teal-950 flex items-center justify-center shrink-0">
+                    <Fish className="w-5 h-5 text-teal-950" />
                   </span>
                   <div className="min-w-0">
                     <div className="font-bold text-base leading-tight truncate">
@@ -150,7 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setVoiceOpen(true)}
-                className="absolute bottom-[74px] right-4 z-40 flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold px-4 py-3 rounded-full shadow-lg shadow-teal-900/25 active:scale-95 transition-transform tap-target"
+                className="absolute bottom-[74px] right-4 z-40 flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-teal-950 font-extrabold px-4 py-3 rounded-full shadow-lg shadow-teal-950/30 ring-4 ring-white active:scale-95 transition-transform tap-target"
               >
                 <Mic className="w-5 h-5" />
                 <span className="text-sm">{t("common.voiceButton")}</span>
@@ -174,7 +174,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         href={item.href}
                         className={`flex flex-col items-center justify-center py-2 min-h-[58px] text-[11px] font-semibold transition-colors ${
                           active
-                            ? "text-teal-700 bg-teal-50/70 border-t-2 border-teal-700"
+                            ? "text-teal-900 bg-amber-50 border-t-[3px] border-amber-400"
                             : "text-slate-500 hover:text-teal-700"
                         }`}
                       >

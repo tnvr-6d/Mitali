@@ -4,8 +4,8 @@
   "description": "কম খাবারে বেশি মাছ, রাতে মাছ মরা বন্ধ — বাংলায় পুকুর ব্যবস্থাপনা সহায়ক।",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F0FDF9",
-  "theme_color": "#0F766E",
+  "background_color": "#FFF8EC",
+  "theme_color": "#0D3C52",
   "orientation": "portrait",
   "icons": [
     {

@@ -24,6 +24,7 @@ import {
   Cell,
 } from "recharts";
 import dashboardMock from "@/mock/dashboard.json";
+import { DashboardNav } from "@/components/DashboardNav";
 import type { Map as LeafletMap } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -41,7 +42,7 @@ const OXYGEN_LABELS: Record<string, string> = {
   critical: "মারাত্মক",
 };
 
-const BAR_COLORS = ["#10b981", "#14b8a6", "#0d9488", "#f59e0b", "#ef4444"];
+const BAR_COLORS = ["#10b981", "#ffc41f", "#226d8c", "#f59e0b", "#ef4444"];
 
 function PondMap() {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -115,8 +116,8 @@ export default function DashboardPage() {
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div className="flex items-center gap-2">
-              <span className="w-9 h-9 rounded-xl bg-teal-700 flex items-center justify-center">
-                <LayoutDashboard className="w-5 h-5 text-white" />
+              <span className="w-9 h-9 rounded-xl bg-amber-400 flex items-center justify-center">
+                <LayoutDashboard className="w-5 h-5 text-teal-950" />
               </span>
               <div>
                 <h1 className="text-base font-extrabold text-slate-900">মিতালি B2B ড্যাশবোর্ড</h1>
@@ -134,6 +135,7 @@ export default function DashboardPage() {
             <Fish className="w-4 h-4" /> চাষির অ্যাপ দেখুন
           </Link>
         </div>
+        <DashboardNav />
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">

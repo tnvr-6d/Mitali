@@ -16,6 +16,14 @@
 - [x] README draft
 - [x] `npm run build` passes, deployed (Vercel / GitHub Pages) — URL: https://mitali-rho.vercel.app (`npm run build` passes & static export ready in `frontend/out/`; deploy URL pending)
 
+## Phase 0b — Platform modules + redesign
+- [x] New "নদী ও হলুদ" theme (ink + turmeric, Baloo Da 2 headings, net pattern)
+- [x] Landing: 4 modules section, SDG 2.3/14.b/14.4/15.1, expanded business model
+- [x] /app/bazar, /app/sagar, /app/rokkha (mock)
+- [x] /dashboard/bazar, /dashboard/rokkha + module tabs on dashboards
+- [x] Module switcher on /app home
+- [ ] Team review of mock content (prices, ban periods, Halda details)
+
 ## Phase 1 — Backend core + engines
 - [ ] FastAPI + SQLModel + config + .env.example
 - [ ] Data model
@@ -71,3 +79,4 @@
 - 2026-11-29 — Antigravity — Completed Phase 0 static clickable mockup in `frontend/` (Next.js App Router, TypeScript, Tailwind CSS, `Hind Siliguri` Bangla font, PWA manifest, `output: 'export'`, all 11 core screens + 5 "পাইলট" roadmap screens, `src/i18n/bn.json` & `en.json` with Bangla digits, `src/mock/*.json` for রহিম মিয়া, typed `src/lib/api.ts`, simulated voice/strip/disease interactions, Recharts growth & FCR charts, `backend/README.md`, and `README.md`). `npm run build` passed (19/19 static pages exported). Left: deploy `frontend/` to Vercel or GitHub Pages.
 - 2026-11-29 — Claude Code — Finished desktop extension: verified /app routes, phone frame and FAB padding (already done by Antigravity); fixed /dashboard build crash (Leaflet now loaded client-side only); made feed numbers consistent (44 kg plan everywhere, voice demo now logs 22 kg meal); Bangla digits on feed multiplier header; removed unsourced "15–30%" stat from landing + README; masked mock phone numbers. `npm run build` passes (21 static pages). Not visually re-checked in browser; not deployed yet.
 - 2026-11-29 — Claude Code — Deployed to Vercel (project tnvr-6ds-projects/mitali) via CLI: https://mitali-rho.vercel.app. Fixed Vercel-only CSS build error by limiting Tailwind source scan to src/ (globals.css). GitHub auto-deploy not connected yet (Vercel GitHub app lacks repo access); redeploy with `npx vercel deploy --prod` from frontend/.
+- 2026-11-29 — Claude Code — Phase 0b: redesign (river-ink + turmeric) and Bazar/Sagar/Rokkha modules with buyer & authority dashboards, all mock. Build passes (26 pages). Checked landing, /app, /app/rokkha map, /dashboard/rokkha in browser.

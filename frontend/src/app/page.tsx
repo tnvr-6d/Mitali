@@ -20,7 +20,49 @@ import {
   TrendingUp,
   CreditCard,
   BarChart3,
+  ShoppingBasket,
+  Waves,
+  Anchor,
 } from "lucide-react";
+
+const MODULES = [
+  {
+    key: "khamar",
+    href: "/app",
+    icon: Fish,
+    bn: { name: "মিতালি খামার", who: "পুকুরের মাছ চাষি", desc: "খাবারের হিসাব, রাতের অক্সিজেন সতর্কতা, রোগ ও পানি পরীক্ষা, বাংলা ভয়েস।" },
+    en: { name: "Mitali Khamar", who: "Pond fish farmers", desc: "Feed planning, overnight oxygen alerts, disease & water checks, Bangla voice." },
+    tone: "bg-teal-800 text-white",
+    chip: "bg-amber-400 text-teal-950",
+  },
+  {
+    key: "bazar",
+    href: "/app/bazar",
+    icon: ShoppingBasket,
+    bn: { name: "মিতালি বাজার", who: "সুপারশপ, অনলাইন গ্রোসারি, আড়তদার, সাপ্লায়ার", desc: "ক্রেতার চাহিদার সাথে খামারের মিল, পোনা-খাবার সাপ্লায়ার, কোল্ড স্টোরেজ ও রপ্তানি ট্রেসেবিলিটি।" },
+    en: { name: "Mitali Bazar", who: "Superstores, online grocers, aratdars, suppliers", desc: "Buyer demand matched to ready farms, input suppliers, cold storage and export traceability." },
+    tone: "bg-amber-400 text-teal-950",
+    chip: "bg-teal-900 text-amber-300",
+  },
+  {
+    key: "sagar",
+    href: "/app/sagar",
+    icon: Anchor,
+    bn: { name: "মিতালি সাগর", who: "সমুদ্রগামী জেলে", desc: "সাগরের সংকেত ও আবহাওয়া ভয়েসে, স্যাটেলাইট থেকে সম্ভাব্য মাছ ধরার এলাকা, নিষেধাজ্ঞার সতর্কতা, SOS।" },
+    en: { name: "Mitali Sagar", who: "Marine fishers", desc: "Sea signals and weather by voice, satellite-based potential fishing zones, ban-period alerts, SOS." },
+    tone: "bg-sky-900 text-white",
+    chip: "bg-amber-400 text-teal-950",
+  },
+  {
+    key: "rokkha",
+    href: "/app/rokkha",
+    icon: ShieldCheck,
+    bn: { name: "মিতালি রক্ষা", who: "হালদা ও নদী রক্ষায় নাগরিক ও কর্তৃপক্ষ", desc: "মা মাছ শিকার ও অবৈধ জালের গোপন রিপোর্ট, কর্তৃপক্ষের ড্যাশবোর্ড, ডিম ছাড়ার সম্ভাব্য দিনের পূর্বাভাস।" },
+    en: { name: "Mitali Rokkha", who: "Citizens & authorities protecting Halda and rivers", desc: "Anonymous reports of brood-fish poaching and illegal nets, an authority dashboard, spawning-day forecasts." },
+    tone: "bg-rose-900 text-white",
+    chip: "bg-amber-400 text-teal-950",
+  },
+];
 
 export default function LandingPage() {
   const [lang, setLang] = useState<"bn" | "en">("bn");
@@ -32,8 +74,8 @@ export default function LandingPage() {
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="w-10 h-10 rounded-xl bg-teal-700 flex items-center justify-center">
-              <Fish className="w-6 h-6 text-white" />
+            <span className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center">
+              <Fish className="w-6 h-6 text-teal-950" />
             </span>
             <span className="text-xl font-extrabold text-teal-800">
               {bn ? "মিতালি" : "Mitali"}
@@ -58,7 +100,7 @@ export default function LandingPage() {
             </Link>
             <Link
               href="/app"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-teal-900 hover:bg-teal-800 text-amber-300 text-sm font-bold shadow-sm"
             >
               {bn ? "অ্যাপ দেখুন" : "View App"} <ArrowRight className="w-4 h-4" />
             </Link>
@@ -67,30 +109,30 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-800 text-white">
+      <section className="relative overflow-hidden bg-teal-900 net-pattern text-white">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvc3ZnPg==')] opacity-50" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-teal-100 text-xs font-bold mb-6">
               <Sparkles className="w-3.5 h-3.5" />
-              Aethermind 2026 · Agriculture Track
+              Aethermind 2026 · Agriculture Track · {bn ? "পুকুর থেকে সাগর" : "Pond to Sea"}
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
               {bn ? (
-                <>মিতালি — <span className="text-emerald-300">মাছ চাষির AI বন্ধু</span></>
+                <>মিতালি — <span className="text-amber-300">মাছ চাষির AI বন্ধু</span></>
               ) : (
-                <>Mitali — <span className="text-emerald-300">AI Companion for Fish Farmers</span></>
+                <>Mitali — <span className="text-amber-300">AI Companion for Fish Farmers</span></>
               )}
             </h1>
             <p className="text-lg sm:text-xl text-teal-100 mt-5 max-w-2xl mx-auto leading-relaxed">
               {bn
-                ? "কম খাবারে বেশি মাছ, রাতে মাছ মরা বন্ধ। বাংলায় ভয়েস-ফার্স্ট পুকুর ব্যবস্থাপনা।"
-                : "Less feed waste, no overnight fish kills. Voice-first pond management in Bangla."}
+                ? "পুকুর থেকে প্লেট পর্যন্ত, হালদা থেকে সাগর পর্যন্ত — বাংলাদেশের মাছের পুরো যাত্রার সাথী। চাষি, জেলে, ক্রেতা ও কর্তৃপক্ষকে এক প্ল্যাটফর্মে আনা বাংলা ভয়েস-ফার্স্ট AI।"
+                : "From pond to plate, from the Halda to the sea — one Bangla, voice-first AI platform connecting farmers, fishers, buyers and authorities."}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/app"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-white text-teal-800 font-extrabold text-base shadow-lg hover:bg-teal-50"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-amber-400 text-teal-950 font-extrabold text-base shadow-lg hover:bg-amber-300"
               >
                 {bn ? "চাষির অ্যাপ দেখুন" : "View Farmer App"} <ArrowRight className="w-5 h-5" />
               </Link>
@@ -102,6 +144,75 @@ export default function LandingPage() {
                 {bn ? "B2B ড্যাশবোর্ড দেখুন" : "View B2B Dashboard"}
               </Link>
             </div>
+            <div className="mt-10 flex flex-wrap justify-center gap-2">
+              {MODULES.map((m) => {
+                const Icon = m.icon;
+                return (
+                  <Link
+                    key={m.key}
+                    href={m.href}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-white hover:bg-white/20"
+                  >
+                    <Icon className="w-3.5 h-3.5 text-amber-300" />
+                    {bn ? m.bn.name : m.en.name}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Modules */}
+      <section className="py-16 lg:py-24 bg-[#FFF8EC]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-xs font-extrabold tracking-widest text-amber-700 uppercase mb-2">
+            {bn ? "একটি প্ল্যাটফর্ম, চারটি মডিউল" : "One platform, four modules"}
+          </p>
+          <h2 className="text-3xl font-extrabold text-center mb-3 text-teal-950">
+            {bn ? "মাছের পুরো যাত্রা, এক জায়গায়" : "The whole fish journey, in one place"}
+          </h2>
+          <p className="text-center text-slate-600 text-sm mb-10 max-w-2xl mx-auto">
+            {bn
+              ? "খামার মডিউল লাইভ ডেমোর জন্য তৈরি। বাজার, সাগর ও রক্ষা মডিউল পাইলট পর্যায়ের মকআপ।"
+              : "Khamar is built for the live demo. Bazar, Sagar and Rokkha are pilot-stage mockups."}
+          </p>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {MODULES.map((m) => {
+              const Icon = m.icon;
+              const c = bn ? m.bn : m.en;
+              return (
+                <Link
+                  key={m.key}
+                  href={m.href}
+                  className={`group relative overflow-hidden rounded-3xl p-6 ${m.tone} shadow-md hover:-translate-y-0.5 transition-transform`}
+                >
+                  <div className="absolute inset-0 net-pattern opacity-60" />
+                  <div className="relative">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className={`w-12 h-12 rounded-2xl ${m.chip} flex items-center justify-center`}>
+                        <Icon className="w-6 h-6" />
+                      </span>
+                      {m.key === "khamar" ? (
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-400 text-emerald-950 text-[11px] font-extrabold">
+                          {bn ? "লাইভ ডেমো" : "Live demo"}
+                        </span>
+                      ) : (
+                        <span className="px-2.5 py-1 rounded-full bg-white/80 text-slate-900 text-[11px] font-extrabold">
+                          {bn ? "পাইলট" : "Pilot"}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-2xl font-extrabold">{c.name}</h3>
+                    <p className="text-xs font-bold opacity-80 mt-1">{c.who}</p>
+                    <p className="text-sm leading-relaxed mt-3 opacity-95">{c.desc}</p>
+                    <span className="inline-flex items-center gap-1 mt-4 text-sm font-extrabold">
+                      {bn ? "দেখুন" : "Open"} <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -265,40 +376,58 @@ export default function LandingPage() {
           <h2 className="text-3xl font-extrabold text-center mb-12">
             {bn ? "টেকসই উন্নয়ন লক্ষ্যমাত্রা (SDG)" : "Sustainable Development Goals"}
           </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-emerald-50 border border-emerald-200 p-6 rounded-3xl">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-lg">
-                  2.3
+          <div className="grid sm:grid-cols-2 gap-5">
+            {[
+              {
+                code: "2.3",
+                tag: bn ? "প্রাথমিক লক্ষ্য" : "Primary target",
+                text: bn
+                  ? "ক্ষুদ্র খাদ্য উৎপাদনকারীদের উৎপাদনশীলতা ও আয় দ্বিগুণ করা, বাজারে প্রবেশাধিকারসহ — খামার ও বাজার মডিউল।"
+                  : "Double productivity and incomes of small-scale food producers, including market access — Khamar & Bazar.",
+                box: "bg-teal-900 text-white",
+                badge: "bg-amber-400 text-teal-950",
+              },
+              {
+                code: "14.b",
+                tag: bn ? "ক্ষুদ্র জেলে" : "Small-scale fishers",
+                text: bn
+                  ? "ক্ষুদ্র জেলেদের সামুদ্রিক সম্পদ ও বাজারে প্রবেশাধিকার — সাগর ও বাজার মডিউল।"
+                  : "Access for small-scale artisanal fishers to marine resources and markets — Sagar & Bazar.",
+                box: "bg-white border border-slate-200",
+                badge: "bg-sky-800 text-white",
+              },
+              {
+                code: "14.4",
+                tag: bn ? "অবৈধ মাছ ধরা বন্ধ" : "End illegal fishing",
+                text: bn
+                  ? "অতিরিক্ত ও অবৈধ মাছ ধরা নিয়ন্ত্রণ — নিষেধাজ্ঞার সতর্কতা ও নাগরিক রিপোর্টিং।"
+                  : "Regulate harvesting and end illegal fishing — ban-period alerts and citizen reporting.",
+                box: "bg-white border border-slate-200",
+                badge: "bg-sky-800 text-white",
+              },
+              {
+                code: "15.1",
+                tag: bn ? "নদী ও মিঠাপানির বাস্তুতন্ত্র" : "Freshwater ecosystems",
+                text: bn
+                  ? "হালদার মতো নদী ও মিঠাপানির বাস্তুতন্ত্র সংরক্ষণ — রক্ষা মডিউল।"
+                  : "Conserve rivers like the Halda and inland freshwater ecosystems — Rokkha.",
+                box: "bg-white border border-slate-200",
+                badge: "bg-rose-800 text-white",
+              },
+            ].map((g) => (
+              <div key={g.code} className={`p-6 rounded-3xl ${g.box}`}>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className={`w-14 h-14 rounded-2xl ${g.badge} flex items-center justify-center font-extrabold text-lg`}>
+                    {g.code}
+                  </div>
+                  <div>
+                    <h3 className="text-base font-extrabold">SDG {g.code}</h3>
+                    <p className="text-xs font-semibold opacity-75">{g.tag}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-emerald-900">SDG 2.3</h3>
-                  <p className="text-xs text-emerald-700 font-semibold">{bn ? "প্রাথমিক লক্ষ্য" : "Primary Target"}</p>
-                </div>
+                <p className="text-sm leading-relaxed opacity-90">{g.text}</p>
               </div>
-              <p className="text-sm text-emerald-950 leading-relaxed">
-                {bn
-                  ? "ক্ষুদ্র খাদ্য উৎপাদনকারীদের উৎপাদনশীলতা ও আয় দ্বিগুণ করা — সুনির্দিষ্ট খাবার হিসাব ও FCR ট্র্যাকিংয়ের মাধ্যমে।"
-                  : "Double productivity and incomes of small-scale food producers through precision feeding and FCR tracking."}
-              </p>
-              {/* <!-- TODO: sourced stat for income improvement potential --> */}
-            </div>
-            <div className="bg-teal-50 border border-teal-200 p-6 rounded-3xl">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-14 h-14 rounded-2xl bg-teal-700 text-white flex items-center justify-center font-extrabold text-lg">
-                  2.4
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-teal-900">SDG 2.4</h3>
-                  <p className="text-xs text-teal-700 font-semibold">{bn ? "সহায়ক লক্ষ্য" : "Supporting Target"}</p>
-                </div>
-              </div>
-              <p className="text-sm text-teal-950 leading-relaxed">
-                {bn
-                  ? "টেকসই খাদ্য উৎপাদন ব্যবস্থা — খাবার অপচয় কমিয়ে, অ্যান্টিবায়োটিক-মুক্ত চাষ উৎসাহিত করে এবং পানি দূষণ হ্রাস করে।"
-                  : "Sustainable food production — reducing feed waste, promoting antibiotic-free farming, and reducing water pollution."}
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -311,8 +440,8 @@ export default function LandingPage() {
           </h2>
           <p className="text-center text-slate-600 text-sm mb-10 max-w-2xl mx-auto">
             {bn
-              ? "চাষিদের জন্য বিনামূল্যে। ফিড ডিলার, MFI ও মৎস্য বিভাগকে B2B ড্যাশবোর্ড ও ডেটা ইনসাইট দিয়ে মানিটাইজেশন।"
-              : "Free for farmers. Monetize via B2B dashboards and data insights for feed dealers, MFIs, and fisheries departments."}
+              ? "চাষি ও জেলেদের জন্য বিনামূল্যে। আয় আসবে ক্রেতা, সাপ্লায়ার, ঋণদাতা, রপ্তানিকারক ও সরকারি/উন্নয়ন প্রকল্প থেকে।"
+              : "Free for farmers and fishers. Revenue from buyers, suppliers, lenders, exporters and government/development programs."}
           </p>
           <div className="grid sm:grid-cols-3 gap-5">
             {[
@@ -331,11 +460,26 @@ export default function LandingPage() {
                 title: bn ? "উপজেলা মৎস্য কর্মকর্তা" : "Upazila Fisheries Officer",
                 desc: bn ? "এলাকার পুকুরের অক্সিজেন ম্যাপ, রোগের সতর্কতা, ও সম্মিলিত পর্যবেক্ষণ" : "Area-wide oxygen risk map, disease alerts, and aggregated monitoring",
               },
+              {
+                icon: ShoppingBasket,
+                title: bn ? "সুপারশপ ও অনলাইন গ্রোসারি" : "Superstores & Online Grocers",
+                desc: bn ? "ট্রেসেবল মাছের সরাসরি সংগ্রহ — প্রতি লেনদেনে কমিশন" : "Direct sourcing of traceable fish — commission per transaction",
+              },
+              {
+                icon: Waves,
+                title: bn ? "রপ্তানিকারক ও কোল্ড স্টোরেজ" : "Exporters & Cold Storage",
+                desc: bn ? "ট্রেসেবিলিটি ও কমপ্লায়েন্স রেকর্ড, স্টক ব্যবস্থাপনা — সাবস্ক্রিপশন" : "Traceability & compliance records, stock management — subscription",
+              },
+              {
+                icon: Anchor,
+                title: bn ? "সরকার ও উন্নয়ন সংস্থা" : "Government & Development Partners",
+                desc: bn ? "সাগর ও রক্ষা ড্যাশবোর্ড — প্রকল্পভিত্তিক চুক্তি" : "Sagar & Rokkha dashboards — project-based contracts",
+              },
             ].map((b) => {
               const Icon = b.icon;
               return (
                 <div key={b.title} className="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs text-center">
-                  <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mx-auto mb-3">
+                  <div className="w-12 h-12 rounded-2xl bg-amber-100 text-teal-900 flex items-center justify-center mx-auto mb-3">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-sm font-extrabold text-slate-900 mb-1.5">{b.title}</h3>
@@ -347,7 +491,7 @@ export default function LandingPage() {
           <div className="text-center mt-8">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-700 text-white font-bold text-sm shadow-sm hover:bg-teal-800"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 text-teal-950 font-extrabold text-sm shadow-sm hover:bg-amber-300"
             >
               <LayoutDashboard className="w-4 h-4" />
               {bn ? "B2B ড্যাশবোর্ড দেখুন (মক ডেটা)" : "View B2B Dashboard (Mock Data)"}
@@ -369,6 +513,7 @@ export default function LandingPage() {
               { phase: bn ? "ফেজ ২" : "Phase 2", status: "⏳", label: bn ? "আবহাওয়া + অক্সিজেন প্রিডিক্টর + অ্যালার্ট" : "Weather + Oxygen Predictor + Alerts" },
               { phase: bn ? "ফেজ ৩" : "Phase 3", status: "⏳", label: bn ? "ভয়েস, স্ট্রিপ রিডার, রোগ শনাক্ত, AI সহায়ক" : "Voice, Strip Reader, Disease Check, AI Assistant" },
               { phase: bn ? "ফেজ ৪–৫" : "Phase 4–5", status: "⏳", label: bn ? "ডেমো মোড, ডিপ্লয়, চূড়ান্ত QA" : "Demo Mode, Deploy, Final QA" },
+              { phase: bn ? "পাইলট" : "Pilot", status: "🧭", label: bn ? "বাজার, সাগর ও রক্ষা মডিউল — অংশীদারদের সাথে পাইলট" : "Bazar, Sagar & Rokkha modules — pilots with partners" },
             ].map((r) => (
               <div key={r.phase} className="flex items-center gap-4 bg-white border border-slate-200 rounded-2xl p-4">
                 <span className="text-xl">{r.status}</span>

@@ -46,7 +46,7 @@ export default function TraceabilityRoadmapPage() {
             <rect width="11" height="11" fill="#fff" />
             <path
               d="M0 0h3v3H0zm4 0h1v1H4zm2 0h1v2H6zm2 0h3v3H8zM1 1v1h1V1zm8 0v1h1V1zM0 4h1v1H0zm2 0h2v1H2zm3 0h1v2H5zm2 0h1v1H7zm2 0h2v1H9zM1 5h1v1H1zm5 1h2v1H6zm3 0h1v2H9zM0 8h3v3H0zm4 0h1v2H4zm2 0h1v1H6zm2 1h1v2H8zm2 0h1v2h-1zM1 9v1h1V9z"
-              fill="#0f766e"
+              fill="#0d3c52"
             />
           </svg>
         </div>

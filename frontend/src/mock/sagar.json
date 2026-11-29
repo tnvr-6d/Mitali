@@ -1,0 +1,26 @@
+{
+  "note_bn": "সংকেত, আবহাওয়া, মাছ ধরার এলাকা ও নিষেধাজ্ঞার তারিখ সবই নমুনা। আসল তথ্য আসবে আবহাওয়া অধিদপ্তর (BMD) ও মৎস্য অধিদপ্তরের (DoF) নোটিশ থেকে।",
+  "boat": { "name_bn": "এফবি মায়ের দোয়া (নমুনা)", "crew": 14, "home_port_bn": "মহিপুর, কুয়াকাটা", "lat": 21.45, "lon": 90.35 },
+  "signal": { "number": 3, "label_bn": "৩ নম্বর স্থানীয় সতর্ক সংকেত", "advice_bn": "মাছ ধরার নৌকা উপকূলের কাছাকাছি থাকুন, গভীর সাগরে যাবেন না।", "level": "warn" },
+  "forecast": [
+    { "slot_bn": "আজ রাত", "wind_kmh": 38, "wave_m": 1.8, "rain_bn": "বজ্রবৃষ্টি", "safe": false },
+    { "slot_bn": "কাল সকাল", "wind_kmh": 28, "wave_m": 1.3, "rain_bn": "হালকা বৃষ্টি", "safe": false },
+    { "slot_bn": "কাল বিকাল", "wind_kmh": 18, "wave_m": 0.9, "rain_bn": "মেঘলা", "safe": true },
+    { "slot_bn": "পরশু", "wind_kmh": 14, "wave_m": 0.7, "rain_bn": "পরিষ্কার", "safe": true }
+  ],
+  "zones": [
+    { "id": "z1", "lat": 21.05, "lon": 90.55, "r_km": 14, "confidence": "high", "label_bn": "উচ্চ সম্ভাবনা", "reason_bn": "পানির তাপমাত্রার সীমানা (thermal front) + বেশি ক্লোরোফিল", "dist_km": 48 },
+    { "id": "z2", "lat": 20.85, "lon": 91.25, "r_km": 18, "confidence": "medium", "label_bn": "মাঝারি সম্ভাবনা", "reason_bn": "ক্লোরোফিল বেশি, তাপমাত্রা স্বাভাবিক", "dist_km": 105 },
+    { "id": "z3", "lat": 21.3, "lon": 89.85, "r_km": 12, "confidence": "low", "label_bn": "কম সম্ভাবনা", "reason_bn": "সংরক্ষিত এলাকার কাছে — সাবধান", "dist_km": 55 }
+  ],
+  "bans": [
+    { "name_bn": "মা ইলিশ সংরক্ষণ (প্রজনন মৌসুম)", "period_bn": "আশ্বিন–কার্তিক, প্রায় ৩ সপ্তাহ", "status": "upcoming" },
+    { "name_bn": "সাগরে মাছ ধরায় মৌসুমি নিষেধাজ্ঞা", "period_bn": "বর্ষার শুরুর প্রায় ২ মাস", "status": "off" },
+    { "name_bn": "জাটকা ধরা নিষেধ", "period_bn": "শীত থেকে বর্ষা পর্যন্ত", "status": "active" }
+  ],
+  "landing_prices": [
+    { "species_bn": "ইলিশ (৮০০ গ্রাম+)", "price_bn": "৳১,৪০০–১,৬০০/কেজি", "center_bn": "আলীপুর-মহিপুর ঘাট" },
+    { "species_bn": "লইট্টা", "price_bn": "৳১৮০–২২০/কেজি", "center_bn": "কক্সবাজার ঘাট" },
+    { "species_bn": "রূপচাঁদা", "price_bn": "৳৯০০–১,১০০/কেজি", "center_bn": "কক্সবাজার ঘাট" }
+  ]
+}

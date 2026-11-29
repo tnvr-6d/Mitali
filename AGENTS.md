@@ -24,7 +24,8 @@
 **Mitali (মিতালি)** — "মাছ চাষির AI বন্ধু" — an AI farm-management assistant for small fish farmers (pond aquaculture) in Bangladesh. Bangla-first, voice-first, works on cheap Android phones (PWA).
 
 - **Track:** Agriculture / Agritech — Aethermind 2026 (BUCC)
-- **SDG:** 2.3 (primary — double productivity & incomes of small-scale food producers), 2.4 (sustainable food production), AMR/food-safety angle (3.9) as bonus.
+- **SDG:** 2.3 (primary — productivity & incomes of small-scale food producers, incl. market access), 14.b (small-scale fishers' access to resources & markets), 14.4 (end illegal fishing), 15.1 (freshwater ecosystems — Halda). 2.4 and AMR/food-safety (3.9) as supporting angles.
+- **Platform vision:** "পুকুর থেকে প্লেট, হালদা থেকে সাগর" — four modules (see section 2b). Khamar is the live demo; Bazar, Sagar, Rokkha are pilot mockups.
 - **Target users:** pond fish farmers in Mymensingh, Jashore, Cumilla, etc. Low literacy possible → big buttons, icons, voice, Bangla numerals.
 - **Brand:** product name and the voice assistant persona are both "Mitali / মিতালি" (friendly female voice, speaks simple Bangla). Example: "মিতালি, আজ কত খাবার দেব?"
 - **Core promise:** "কম খাবারে বেশি মাছ, রাতে মাছ মরা বন্ধ।" (Less feed waste, no overnight fish kills.)
@@ -62,6 +63,26 @@
 Roadmap screens (R1–R5) use mock data and show a small "শীঘ্রই আসছে / Pilot" badge.
 
 ---
+
+## 2b. Platform modules
+
+| Module | Route (app) | Dashboard | Users | Status |
+|---|---|---|---|---|
+| **Khamar** (খামার) | `/app` + existing screens | `/dashboard` (feed dealer / MFI / officer) | Pond fish farmers | Live demo target |
+| **Bazar** (বাজার) | `/app/bazar` — tabs: buyer demand ↔ farm match, suppliers (pona/feed/medicine/aerator), cold storage (FEFO, spoilage risk), export traceability checklist | `/dashboard/bazar` (buyer view: ready farms, trace score, pre-book) | Superstores, online grocers, restaurants, aratdars, suppliers, depots, exporters | Pilot mockup |
+| **Sagar** (সাগর) | `/app/sagar` — sea signal + voice, 48h weather, SOS, potential fishing zones map (SST + chlorophyll), ban-period alerts, landing prices | — | Marine fishers | Pilot mockup |
+| **Rokkha** (রক্ষা) | `/app/rokkha` — anonymous report (brood-fish poaching, current nets, sand mining, pollution), incident map on Halda, spawning-day forecast | `/dashboard/rokkha` (authority: KPIs, map, AI-prioritised queue, dispatch/resolve) | Citizens, Upazila Fisheries Office, river police, conservation bodies | Pilot mockup |
+
+Rules for these modules:
+- Mock data lives in `frontend/src/mock/{bazar,sagar,rokkha}.json`. Every screen shows a "নমুনা তথ্য" note.
+- **Never use real company/agency names as if they were partners or buyers.** Use generic labels ("সুপারশপ চেইন", "অনলাইন গ্রোসারি"). Real names only after an actual partnership.
+- Ban dates, BMD signals and spawning seasons are illustrative; real values must come from BMD / Department of Fisheries notices.
+- Maps use the shared `components/MockMap.tsx` (Leaflet, client-only).
+
+## Design system — "নদী ও হলুদ" (River & Turmeric)
+- In `globals.css`, Tailwind `teal-*` is remapped to deep river-ink blue (primary) and `amber-*` to turmeric yellow (accent/CTAs). Keep using these class names.
+- Background cream `#FFF8EC`. Headings use Baloo Da 2 (`--font-baloo`), body Hind Siliguri.
+- Primary CTA = `bg-amber-400 text-teal-950`. Dark surfaces = `bg-teal-900/800` + `net-pattern` (fishing-net texture). Status colors (emerald/red/orange) stay semantic.
 
 ## 3. Tech stack
 

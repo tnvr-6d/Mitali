@@ -42,9 +42,9 @@ export function GrowthChart({ data }: { data: GrowthPoint[] }) {
             type="monotone"
             dataKey="actual"
             name="বাস্তব নমুনা"
-            stroke="#0f766e"
+            stroke="#0d3c52"
             strokeWidth={3}
-            dot={{ r: 4, fill: "#0f766e" }}
+            dot={{ r: 4, fill: "#0d3c52" }}
             connectNulls={false}
           />
         </LineChart>
@@ -77,15 +77,15 @@ export function FcrChart({ data }: { data: FcrPoint[] }) {
             y2={maxTarget}
             fill="#10b981"
             fillOpacity={0.14}
-            label={{ value: "লক্ষ্যমাত্রা (১.৫–১.৮)", position: "insideTopRight", fontSize: 10, fill: "#047857" }}
+            label={{ value: "লক্ষ্যমাত্রা (১.৫–১.৮)", position: "insideTopRight", fontSize: 10, fill: "#114a63" }}
           />
           <Line
             type="monotone"
             dataKey="fcr"
             name="FCR"
-            stroke="#0f766e"
+            stroke="#0d3c52"
             strokeWidth={3}
-            dot={{ r: 4, fill: "#0f766e" }}
+            dot={{ r: 4, fill: "#0d3c52" }}
           />
         </LineChart>
       </ResponsiveContainer>

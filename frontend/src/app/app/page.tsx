@@ -17,6 +17,10 @@ import {
   QrCode,
   MapPin,
   LogIn,
+  Fish,
+  ShoppingBasket,
+  Anchor,
+  ShieldCheck,
 } from "lucide-react";
 import { api, FarmerProfile, FeedData, OxygenData } from "@/lib/api";
 import { useApp } from "@/lib/i18n";
@@ -76,8 +80,32 @@ export default function HomePage() {
         </span>
       </div>
 
+      {/* Mitali modules */}
+      <div className="grid grid-cols-4 gap-2">
+        {[
+          { href: "/app", label: "খামার", icon: Fish, on: true },
+          { href: "/app/bazar", label: "বাজার", icon: ShoppingBasket, on: false },
+          { href: "/app/sagar", label: "সাগর", icon: Anchor, on: false },
+          { href: "/app/rokkha", label: "রক্ষা", icon: ShieldCheck, on: false },
+        ].map((m) => {
+          const Icon = m.icon;
+          return (
+            <Link
+              key={m.href}
+              href={m.href}
+              className={`rounded-2xl py-2.5 flex flex-col items-center gap-1 text-[11px] font-extrabold tap-target border ${
+                m.on ? "bg-amber-400 border-amber-400 text-teal-950" : "bg-white border-slate-200 text-teal-900 hover:border-amber-400"
+              }`}
+            >
+              <Icon className="w-5 h-5" />
+              {m.label}
+            </Link>
+          );
+        })}
+      </div>
+
       {/* Big Card 1: Today's Feed */}
-      <div className="bg-gradient-to-br from-teal-700 to-emerald-700 text-white rounded-3xl p-4 shadow-md">
+      <div className="bg-teal-800 net-pattern text-white rounded-3xl p-4 shadow-md">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <span className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
