@@ -219,46 +219,110 @@ export default function LandingPage() {
 
       {/* Problem */}
       <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-extrabold text-slate-900">
               {bn ? "সমস্যা" : "The Problem"}
             </h2>
             <p className="text-slate-600 mt-3 max-w-2xl mx-auto">
               {bn
-                ? "বাংলাদেশের ক্ষুদ্র পুকুর মৎস্যচাষিরা প্রতিরোধযোগ্য দুটি কারণে নিয়মিত লোকসানে পড়েন: আন্দাজে খাবার দেওয়া এবং রাতের অক্সিজেন সংকট।"
-                : "Smallholder pond fish farmers in Bangladesh regularly lose money to two preventable causes: guesswork feeding and overnight oxygen crashes."}
+                ? "পুকুর থেকে সাগর পর্যন্ত, মাছের পুরো যাত্রায় তথ্যের অভাবে লোকসান হয়। চাষি আন্দাজে চলেন, জেলে ঝুঁকি নিয়ে সাগরে যান, ক্রেতা নিরাপদ মাছ খুঁজে পান না, আর নদীর মা মাছ অরক্ষিত থাকে।"
+                : "From pond to sea, the whole fish journey loses money for lack of information. Farmers guess, fishers take risks at sea, buyers can't find safe fish, and the river's brood fish stay unprotected."}
             </p>
+            {/* <!-- TODO: add sourced statistics (DoF yearbook, FAO) before the pitch --> */}
           </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
-              <div className="w-12 h-12 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mb-4">
-                <Utensils className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-extrabold text-slate-900 mb-2">
-                {bn ? "অতিরিক্ত বা কম খাবার" : "Over- or Under-Feeding"}
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {bn
-                  ? "বায়োমাস হিসাব ছাড়া খাবার দেওয়ায় ব্যয়বহুল খাবার নষ্ট হয় অথবা মাছের বৃদ্ধি কমে যায়। FCR (Feed Conversion Ratio) কোনো চাষিই ট্র্যাক করেন না।"
-                  : "Without biomass calculation, expensive feed is wasted or fish growth suffers. Almost no farmer tracks FCR."}
-              </p>
-              {/* <!-- TODO: sourced stat for feed waste percentage --> */}
-            </div>
-            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
-              <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center mb-4">
-                <Wind className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-extrabold text-slate-900 mb-2">
-                {bn ? "রাতের অক্সিজেন ক্র্যাশ" : "Overnight Oxygen Crashes"}
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {bn
-                  ? "মেঘলা দিনের পর উষ্ণ, শান্ত রাতে হঠাৎ ভোরে মাছ মারা যায়। চাষির কোনো পূর্বসতর্কতা থাকে না।"
-                  : "Cloudy days followed by warm, calm nights cause sudden dawn fish kills with no advance warning."}
-              </p>
-              {/* <!-- TODO: sourced stat for fish kill losses --> */}
-            </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {[
+              {
+                icon: Fish,
+                module: bn ? "খামার" : "Khamar",
+                title: bn ? "আন্দাজে খাবার, রাতে মাছ মরা" : "Guesswork feeding, overnight fish kills",
+                points: bn
+                  ? [
+                      "বায়োমাস না জেনে খাবার দেওয়ায় দামি খাবার নষ্ট হয় বা মাছ ঠিকমতো বাড়ে না।",
+                      "খাবার কত মাছে রূপ নিল (FCR), সেই হিসাব সাধারণত রাখা হয় না।",
+                      "মেঘলা দিনের পর গরম, শান্ত রাতে অক্সিজেন কমে ভোরে মাছ মরে, আগে কোনো সতর্কতা থাকে না।",
+                    ]
+                  : [
+                      "Feeding without knowing biomass wastes costly feed or slows growth.",
+                      "Feed conversion (FCR) is rarely tracked.",
+                      "After cloudy days, warm calm nights crash oxygen and fish die at dawn with no warning.",
+                    ],
+                tone: "bg-teal-100 text-teal-900",
+              },
+              {
+                icon: ShoppingBasket,
+                module: bn ? "বাজার" : "Bazar",
+                title: bn ? "ন্যায্য দাম নেই, ভরসার যোগান নেই" : "No fair price, no trusted supply",
+                points: bn
+                  ? [
+                      "কয়েক হাত ঘুরে বিক্রি হওয়ায় চাষি কম দাম পান, ক্রেতা বেশি দেন।",
+                      "সুপারশপ ও রপ্তানিকারক খাবার-ওষুধের রেকর্ডসহ ট্রেসেবল মাছ সহজে খুঁজে পান না।",
+                      "নিম্নমানের পোনা আর দুর্বল কোল্ড চেইনে মাছ ও টাকা দুটোই নষ্ট হয়।",
+                    ]
+                  : [
+                      "Fish pass through many hands, so farmers earn less and buyers pay more.",
+                      "Superstores and exporters struggle to find traceable fish with feed and medicine records.",
+                      "Poor-quality fingerlings and weak cold chains waste both fish and money.",
+                    ],
+                tone: "bg-amber-100 text-amber-900",
+              },
+              {
+                icon: Anchor,
+                module: bn ? "সাগর" : "Sagar",
+                title: bn ? "সাগরে জীবন আর জীবিকার ঝুঁকি" : "Lives and livelihoods at risk at sea",
+                points: bn
+                  ? [
+                      "আবহাওয়ার সংকেত সবসময় সময়মতো ও সহজ ভাষায় জেলের কাছে পৌঁছায় না।",
+                      "মাছ কোথায় আছে, তা আন্দাজে খুঁজতে গিয়ে জ্বালানি ও সময় নষ্ট হয়।",
+                      "নিষেধাজ্ঞার সময় ও সংরক্ষিত এলাকা না জানায় জরিমানা ও মাছের মজুদের ক্ষতি হয়।",
+                    ]
+                  : [
+                      "Weather signals don't always reach fishers on time and in plain language.",
+                      "Searching for fish by guesswork burns fuel and time.",
+                      "Not knowing ban periods and protected zones leads to fines and depleted stocks.",
+                    ],
+                tone: "bg-sky-100 text-sky-900",
+              },
+              {
+                icon: ShieldCheck,
+                module: bn ? "রক্ষা" : "Rokkha",
+                title: bn ? "হালদার মা মাছ অরক্ষিত" : "Halda's brood fish unprotected",
+                points: bn
+                  ? [
+                      "প্রাকৃতিক প্রজননক্ষেত্র হালদায় মা মাছ শিকার, কারেন্ট জাল ও বালু উত্তোলন চলে।",
+                      "স্থানীয় মানুষ দেখলেও নিরাপদে, নাম গোপন রেখে জানানোর সহজ উপায় নেই।",
+                      "কর্তৃপক্ষ সময়মতো খবর পায় না, আর ডিম ছাড়ার দিনগুলোতে পাহারা আগে থেকে সাজানো যায় না।",
+                    ]
+                  : [
+                      "Brood-fish poaching, current nets and sand mining threaten the Halda's natural breeding ground.",
+                      "Locals who see it have no safe, anonymous way to report.",
+                      "Authorities learn too late and can't plan patrols for spawning days in advance.",
+                    ],
+                tone: "bg-rose-100 text-rose-900",
+              },
+            ].map((p) => {
+              const Icon = p.icon;
+              return (
+                <div key={p.module} className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className={`w-12 h-12 rounded-2xl ${p.tone} flex items-center justify-center`}>
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold ${p.tone}`}>{p.module}</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-slate-900 mb-3">{p.title}</h3>
+                  <ul className="space-y-2">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="text-sm text-slate-600 leading-relaxed flex gap-2">
+                        <span className="text-amber-500 font-bold">•</span>
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
