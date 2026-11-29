@@ -8,7 +8,7 @@ A Bangla-first, voice-first, mobile-ready PWA for smallholder pond fish farmers 
 ---
 
 ## Problem
-Smallholder pond farmers in Bangladesh (Mymensingh, Jashore, Cumilla, etc.) lose 15–30% of their profit to two preventable problems:
+Smallholder pond farmers in Bangladesh (Mymensingh, Jashore, Cumilla, etc.) regularly lose money to two preventable problems: <!-- TODO: add sourced statistic -->
 1. **Over- or under-feeding:** Without regular biomass calculation and FCR tracking, expensive feed is wasted or fish grow slowly.
 2. **Overnight dissolved-oxygen crashes:** Cloudy days followed by warm, calm nights cause sudden dawn fish kills.
 

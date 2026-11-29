@@ -24,7 +24,7 @@ import {
   Cell,
 } from "recharts";
 import dashboardMock from "@/mock/dashboard.json";
-import L from "leaflet";
+import type { Map as LeafletMap } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 const OXYGEN_COLORS: Record<string, string> = {
@@ -45,12 +45,17 @@ const BAR_COLORS = ["#10b981", "#14b8a6", "#0d9488", "#f59e0b", "#ef4444"];
 
 function PondMap() {
   const mapRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<L.Map | null>(null);
+  const mapInstanceRef = useRef<LeafletMap | null>(null);
 
   useEffect(() => {
-    if (!mapRef.current || mapInstanceRef.current) return;
+    let cancelled = false;
+    let map: LeafletMap | null = null;
 
-    const map = L.map(mapRef.current, {
+    (async () => {
+    const L = (await import("leaflet")).default;
+    if (cancelled || !mapRef.current || mapInstanceRef.current) return;
+
+    map = L.map(mapRef.current, {
       center: [24.58, 90.38],
       zoom: 12,
       scrollWheelZoom: true,
@@ -59,7 +64,7 @@ function PondMap() {
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
       maxZoom: 18,
-    }).addTo(map);
+    }).addTo(map!);
 
     for (const pm of dashboardMock.pond_markers) {
       const color = OXYGEN_COLORS[pm.oxygen_level] ?? "#94a3b8";
@@ -69,7 +74,7 @@ function PondMap() {
         color: "#fff",
         weight: 2,
         fillOpacity: 0.9,
-      }).addTo(map);
+      }).addTo(map!);
 
       marker.bindPopup(
         `<div style="font-family:sans-serif;min-width:160px">
@@ -85,9 +90,11 @@ function PondMap() {
     }
 
     mapInstanceRef.current = map;
+    })();
 
     return () => {
-      map.remove();
+      cancelled = true;
+      map?.remove();
       mapInstanceRef.current = null;
     };
   }, []);

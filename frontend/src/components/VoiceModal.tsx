@@ -9,7 +9,7 @@ type Step = "recording" | "confirm" | "saved";
 export function VoiceModal() {
   const { voiceOpen, setVoiceOpen, t } = useApp();
   const [step, setStep] = useState<Step>("recording");
-  const [kg, setKg] = useState("75");
+  const [kg, setKg] = useState("22");
 
   useEffect(() => {
     if (!voiceOpen) {
@@ -68,9 +68,9 @@ export function VoiceModal() {
               {t("voiceModal.confirmTitle")}
             </p>
             <div className="bg-teal-50 border border-teal-200 rounded-2xl p-4 mb-4">
-              <p className="text-xs text-slate-500 mb-1">আপনি বলেছেন: &ldquo;আজ ৩ বস্তা খাবার দিলাম&rdquo;</p>
+              <p className="text-xs text-slate-500 mb-1">আপনি বলেছেন: &ldquo;সকালে ২২ কেজি খাবার দিলাম&rdquo;</p>
               <p className="text-lg font-bold text-teal-950">
-                আজ ৭৫ কেজি খাবার (৩ বস্তা) — ঠিক আছে?
+                সকালের বেলায় ২২ কেজি খাবার — ঠিক আছে?
               </p>
               <div className="mt-3 flex items-center gap-2">
                 <label className="text-xs text-slate-600">সংশোধন (কেজি):</label>

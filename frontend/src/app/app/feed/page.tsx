@@ -78,7 +78,7 @@ export default function FeedPage() {
               className="inline-flex items-center gap-1 text-xs font-bold text-teal-700"
             >
               {showMultipliers ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              গুণিতক বিস্তারিত ({data.today_plan.base_rate_percent}% → {data.today_plan.final_rate_percent}%)
+              গুণিতক বিস্তারিত ({n(data.today_plan.base_rate_percent, 2)}% → {n(data.today_plan.final_rate_percent, 2)}%)
             </button>
 
             {showMultipliers && (

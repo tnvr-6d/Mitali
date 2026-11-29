@@ -115,8 +115,8 @@ export default function LandingPage() {
             </h2>
             <p className="text-slate-600 mt-3 max-w-2xl mx-auto">
               {bn
-                ? "বাংলাদেশের ক্ষুদ্র পুকুর মৎস্যচাষিরা প্রতিরোধযোগ্য দুটি কারণে লাভের ১৫–৩০% হারান।"
-                : "Smallholder pond fish farmers in Bangladesh lose 15–30% of profit to two preventable causes."}
+                ? "বাংলাদেশের ক্ষুদ্র পুকুর মৎস্যচাষিরা প্রতিরোধযোগ্য দুটি কারণে নিয়মিত লোকসানে পড়েন: আন্দাজে খাবার দেওয়া এবং রাতের অক্সিজেন সংকট।"
+                : "Smallholder pond fish farmers in Bangladesh regularly lose money to two preventable causes: guesswork feeding and overnight oxygen crashes."}
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
