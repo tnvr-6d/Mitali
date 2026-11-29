@@ -1,0 +1,52 @@
+{
+  "today_plan": {
+    "date": "2026-11-29",
+    "avg_weight_g": 210,
+    "biomass_kg": 2293.2,
+    "base_rate_percent": 2.75,
+    "final_rate_percent": 1.93,
+    "daily_feed_kg": 44,
+    "bags": 1.8,
+    "bag_size_kg": 25,
+    "meals": 2,
+    "per_meal_kg": 22,
+    "suggested_times": ["সকাল ৮:০০", "দুপুর ১:০০"],
+    "estimated_cost_bdt": 2860,
+    "multipliers": [
+      { "label_bn": "মূল হার (১০০–২৫০ গ্রাম)", "value": "২.৭৫%", "note_bn": "২২৯৩.২ কেজি × ২.৭৫% = ৬৩.১ কেজি" },
+      { "label_bn": "তাপমাত্রা (২৮°সে, আদর্শ ২৫–৩২°সে)", "value": "× ১.০", "note_bn": "স্বাভাবিক" },
+      { "label_bn": "ক্ষুধা (গতকাল ১৫ মিনিটে শেষ)", "value": "× ১.০", "note_bn": "স্বাভাবিক (১০–২০ মিনিট)" },
+      { "label_bn": "রাতের অক্সিজেন ঝুঁকি (বেশি, ৬৮/১০০)", "value": "× ০.৭", "note_bn": "সন্ধ্যার খাবার বাদ" }
+    ],
+    "explanation_bn": [
+      "মাছের গড় ওজন ২১০ গ্রাম (১০০–২৫০ গ্রাম শ্রেণিতে মূল হার ২.৭৫% → ৬৩.১ কেজি)",
+      "পানির তাপমাত্রা ২৮°সে (২৫–৩২°সে): × ১.০ | গতকালের ক্ষুধা (১৫ মিনিট): × ১.০",
+      "আজ রাতে অক্সিজেন ঝুঁকি বেশি (৬৮/১০০): × ০.৭ এবং সন্ধ্যার খাবার বাদ",
+      "চূড়ান্ত হার: ২.৭৫% × ১.০ × ১.০ × ০.৭ = ১.৯৩% → ৪৪ কেজি (২ বেলা)"
+    ]
+  },
+  "fcr_summary": {
+    "current_fcr": 1.62,
+    "target_min": 1.5,
+    "target_max": 1.8,
+    "status": "good",
+    "weekly_insight_bn": "আপনার FCR ১.৬২, যা পাঙ্গাস চাষের লক্ষ্যমাত্রা (১.৫–১.৮) এর মধ্যেই আছে। সঠিক সময়ে খাবার দেওয়ায় এ সপ্তাহে প্রায় ২,৪০০ টাকা সাশ্রয় হয়েছে।",
+    "money_saved_bdt": 2400
+  },
+  "fcr_trend": [
+    { "week": "সপ্তাহ ২", "fcr": 1.38, "targetMin": 1.5, "targetMax": 1.8 },
+    { "week": "সপ্তাহ ৩", "fcr": 1.46, "targetMin": 1.5, "targetMax": 1.8 },
+    { "week": "সপ্তাহ ৪", "fcr": 1.55, "targetMin": 1.5, "targetMax": 1.8 },
+    { "week": "সপ্তাহ ৫", "fcr": 1.68, "targetMin": 1.5, "targetMax": 1.8 },
+    { "week": "সপ্তাহ ৬", "fcr": 1.71, "targetMin": 1.5, "targetMax": 1.8 },
+    { "week": "সপ্তাহ ৭", "fcr": 1.65, "targetMin": 1.5, "targetMax": 1.8 },
+    { "week": "সপ্তাহ ৮", "fcr": 1.62, "targetMin": 1.5, "targetMax": 1.8 }
+  ],
+  "history": [
+    { "id": "fl-1", "date": "২৮ নভেম্বর", "feed_kg": 63, "meals": 2, "leftover_minutes": 15, "source": "voice" },
+    { "id": "fl-2", "date": "২৭ নভেম্বর", "feed_kg": 62, "meals": 2, "leftover_minutes": 12, "source": "manual" },
+    { "id": "fl-3", "date": "২৬ নভেম্বর", "feed_kg": 60, "meals": 2, "leftover_minutes": 18, "source": "voice" },
+    { "id": "fl-4", "date": "২৫ নভেম্বর", "feed_kg": 58, "meals": 2, "leftover_minutes": 14, "source": "manual" },
+    { "id": "fl-5", "date": "২৪ নভেম্বর", "feed_kg": 58, "meals": 2, "leftover_minutes": 16, "source": "manual" }
+  ]
+}

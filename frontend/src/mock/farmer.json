@@ -1,0 +1,58 @@
+{
+  "farmer": {
+    "id": "farmer-1",
+    "name": "রহিম মিয়া",
+    "phone": "01712345678",
+    "district": "ময়মনসিংহ",
+    "upazila": "ত্রিশাল",
+    "lat": 24.5812,
+    "lon": 90.3946,
+    "language": "bn"
+  },
+  "ponds": [
+    {
+      "id": "pond-1",
+      "name": "বড় পুকুর (পাঙ্গাস)",
+      "area_decimal": 40,
+      "depth_ft": 5.5,
+      "has_aerator": false,
+      "water_source": "নলকূপ ও বৃষ্টি",
+      "active_batch": {
+        "id": "batch-1",
+        "species": "pangas",
+        "species_bn": "পাঙ্গাস",
+        "stocking_date": "2026-09-30",
+        "culture_days": 60,
+        "stocked_count": 12000,
+        "alive_count": 10920,
+        "initial_avg_weight_g": 15,
+        "current_avg_weight_g": 210,
+        "biomass_kg": 2293.2,
+        "fcr": 1.62,
+        "expected_survival": 0.91
+      }
+    },
+    {
+      "id": "pond-2",
+      "name": "বাড়ির পুকুর (তেলাপিয়া)",
+      "area_decimal": 25,
+      "depth_ft": 4.5,
+      "has_aerator": true,
+      "water_source": "নলকূপ",
+      "active_batch": {
+        "id": "batch-2",
+        "species": "tilapia",
+        "species_bn": "তেলাপিয়া",
+        "stocking_date": "2026-10-25",
+        "culture_days": 35,
+        "stocked_count": 8000,
+        "alive_count": 7520,
+        "initial_avg_weight_g": 8,
+        "current_avg_weight_g": 95,
+        "biomass_kg": 714.4,
+        "fcr": 1.48,
+        "expected_survival": 0.94
+      }
+    }
+  ]
+}

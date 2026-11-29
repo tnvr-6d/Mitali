@@ -1,0 +1,45 @@
+{
+  "credit": {
+    "score": 78,
+    "max_score": 100,
+    "tier_bn": "উত্তম (A গ্রেড)",
+    "credit_limit_bdt": 45000,
+    "partner_bn": "গ্রামীণ মৎস্য ফিন্যান্স (পাইলট)",
+    "factors": [
+      { "label_bn": "নিয়মিত খাবারের হিসাব (৬০ দিনে ৫৪ দিন)", "score": 90 },
+      { "label_bn": "এফসিআর (FCR ১.৬২ — লক্ষ্যমাত্রার মধ্যে)", "score": 82 },
+      { "label_bn": "মাছের বেঁচে থাকার হার (৯১%)", "score": 85 },
+      { "label_bn": "পানির মান ও রোগ পরীক্ষা", "score": 65 }
+    ]
+  },
+  "market": {
+    "species_bn": "পাঙ্গাস (গড় ২১০ গ্রাম)",
+    "current_price_per_kg": 175,
+    "projected_price_30d": 195,
+    "market_name_bn": "ত্রিশাল ও ময়মনসিংহ পাইকারি বাজার",
+    "recommendation_bn": "আরও ৩০ দিন চাষ করলে মাছের গড় ওজন ৩৮০–৪০০ গ্রাম হবে এবং বাজারে প্রতি কেজিতে আনুমানিক ২০ টাকা বেশি দর পাওয়া যাবে।",
+    "estimated_net_profit_bdt": 142000
+  },
+  "aratdars": [
+    { "id": "ar-1", "name_bn": "মেসার্স করিম মৎস্য আড়ত", "location_bn": "ত্রিশাল বাজার (৩.২ কিমি)", "rating": 4.8, "price_offer": 178, "verified": true },
+    { "id": "ar-2", "name_bn": "বিসমিল্লাহ ফিশ ট্রেডার্স", "location_bn": "ময়মনসিংহ মেছুয়াবাজার (১৮ কিমি)", "rating": 4.6, "price_offer": 182, "verified": true },
+    { "id": "ar-3", "name_bn": "সবুজ বাংলা মৎস্য সমবায়", "location_bn": "বইলার মোড় (৫.৫ কিমি)", "rating": 4.5, "price_offer": 174, "verified": true }
+  ],
+  "traceability": {
+    "batch_code": "MTL-MYM-2026-0041",
+    "farmer_bn": "রহিম মিয়া, ত্রিশাল, ময়মনসিংহ",
+    "species_bn": "পাঙ্গাস (Pangasius)",
+    "culture_days": 60,
+    "antibiotic_free": true,
+    "water_tests_count": 6,
+    "feed_quality_bn": "অনুমোদিত ভাসমান ফিড (FCR ১.৬২)",
+    "last_verified_bn": "২৯ নভেম্বর ২০২৬"
+  },
+  "outbreak": {
+    "upazila_bn": "ত্রিশাল উপজেলা, ময়মনসিংহ",
+    "nearby_alerts": [
+      { "area_bn": "বইলার ইউনিয়ন (৪.২ কিমি দূরে)", "disease_bn": "ক্ষত রোগ (EUS)", "cases": 3, "risk": "medium" },
+      { "area_bn": "কানিহারী (৭.৮ কিমি দূরে)", "disease_bn": "লেজ পচা", "cases": 1, "risk": "low" }
+    ]
+  }
+}

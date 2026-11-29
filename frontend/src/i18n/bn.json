@@ -1,0 +1,222 @@
+{
+  "appName": "মিতালি",
+  "appTagline": "মাছ চাষির AI বন্ধু",
+  "appPromise": "কম খাবারে বেশি মাছ, রাতে মাছ মরা বন্ধ।",
+  "pilotBadge": "পাইলট",
+  "comingSoon": "শীঘ্রই আসছে",
+  "nav": {
+    "home": "হোম",
+    "feed": "খাবার",
+    "water": "পানি",
+    "disease": "রোগ",
+    "assistant": "সহকারী"
+  },
+  "common": {
+    "loading": "লোড হচ্ছে...",
+    "analyzing": "বিশ্লেষণ চলছে...",
+    "save": "সংরক্ষণ করুন",
+    "cancel": "বাতিল",
+    "confirm": "ঠিক আছে",
+    "edit": "পরিবর্তন করুন",
+    "back": "ফিরে যান",
+    "seeAll": "সব দেখুন",
+    "today": "আজ",
+    "kg": "কেজি",
+    "gram": "গ্রাম",
+    "bags": "বস্তা",
+    "meals": "বেলা",
+    "decimal": "শতক",
+    "bigha": "বিঘা",
+    "feet": "ফুট",
+    "days": "দিন",
+    "taka": "৳",
+    "voiceButton": "বলুন",
+    "callOfficer": "উপজেলা মৎস্য কর্মকর্তার সাথে যোগাযোগ করুন",
+    "retakePhoto": "আবার ছবি তুলুন",
+    "manualEntry": "হাতে লিখে দিন"
+  },
+  "auth": {
+    "welcome": "মিতালিতে স্বাগতম",
+    "subtitle": "আপনার পুকুরের ডিজিটাল সহায়ক",
+    "phoneLabel": "মোবাইল নম্বর",
+    "phonePlaceholder": "০১৭১২-৩৪৫৬৭৮",
+    "pinLabel": "৪ সংখ্যার পিন",
+    "pinPlaceholder": "••••",
+    "loginBtn": "প্রবেশ করুন",
+    "demoLogin": "ডেমো অ্যাকাউন্টে প্রবেশ (রহিম মিয়া)",
+    "newFarmer": "নতুন চাষি? পুকুর যোগ করুন",
+    "languageToggle": "English"
+  },
+  "onboarding": {
+    "title": "নতুন পুকুর ও মাছের তথ্য",
+    "step1": "১. পুকুরের তথ্য",
+    "step2": "২. মাছ ছাড়ার তথ্য",
+    "pondName": "পুকুরের নাম",
+    "pondNamePlaceholder": "যেমন: বাড়ির পাশের পুকুর",
+    "areaLabel": "আয়তন (শতক)",
+    "depthLabel": "গভীরতা (ফুট)",
+    "aeratorLabel": "এয়ারেটর আছে?",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "gpsBtn": "জিপিএস দিয়ে লোকেশন নিন",
+    "gpsCaptured": "লোকেশন পাওয়া গেছে: ত্রিশাল, ময়মনসিংহ",
+    "speciesLabel": "মাছের প্রজাতি বাছুন",
+    "countLabel": "মোট পোনা সংখ্যা",
+    "dateLabel": "পোনা ছাড়ার তারিখ",
+    "initialWeightLabel": "গড় ওজন (গ্রাম)",
+    "finishBtn": "পুকুর তৈরি করুন"
+  },
+  "species": {
+    "pangas": "পাঙ্গাস",
+    "tilapia": "তেলাপিয়া",
+    "rui": "রুই / কার্প",
+    "koi": "কৈ"
+  },
+  "home": {
+    "title": "আজকের কাজ",
+    "greeting": "আসসালামু আলাইকুম",
+    "todayFeedTitle": "আজকের খাবার",
+    "whyLabel": "কেন এই পরিমাণ?",
+    "oxygenTitle": "আজ রাতের অক্সিজেন ঝুঁকি",
+    "oxygenActionBtn": "করণীয় দেখুন",
+    "avgWeight": "গড় ওজন",
+    "totalBiomass": "মোট মাছের ওজন",
+    "fcr": "এফসিআর (FCR)",
+    "cultureAge": "চাষের বয়স",
+    "quickLinks": "আরও সেবা",
+    "growthLink": "মাছের বৃদ্ধি ও নমুনা",
+    "alertsLink": "সতর্কবার্তা",
+    "roadmapTitle": "নতুন পাইলট সেবা",
+    "creditLink": "বাকিতে খাবার (ক্রেডিট)",
+    "marketLink": "বাজার দর ও বিক্রি",
+    "aratdarLink": "আড়তদার বুকিং",
+    "traceLink": "নিরাপদ মাছ QR",
+    "outbreakLink": "এলাকার রোগের মানচিত্র"
+  },
+  "feed": {
+    "title": "খাবার ব্যবস্থাপনা",
+    "todayPlan": "আজকের খাবারের পরিকল্পনা",
+    "suggestedTimes": "খাওয়ানোর সময়",
+    "estimatedCost": "আনুমানিক খরচ",
+    "logManual": "খাবার হিসাব লিখুন",
+    "logVoice": "মুখে বলে লিখুন",
+    "fcrTrend": "এফসিআর (FCR) ট্রেন্ড ও লক্ষ্যমাত্রা",
+    "targetBand": "লক্ষ্যমাত্রা",
+    "insightTitle": "সাপ্তাহিক বিশ্লেষণ",
+    "historyTitle": "সাম্প্রতিক খাবারের তালিকা",
+    "feedKgLabel": "খাবারের পরিমাণ (কেজি)",
+    "mealsLabel": "কত বেলা",
+    "leftoverLabel": "খাবার শেষ হতে সময় (মিনিট)",
+    "saveSuccess": "খাবারের হিসাব সংরক্ষণ করা হয়েছে!"
+  },
+  "growth": {
+    "title": "মাছের বৃদ্ধি ও নমুনা ওজন",
+    "logSampleBtn": "নতুন নমুনা ওজন দিন",
+    "guideTitle": "সঠিক নমুনা নেওয়ার নিয়ম",
+    "guideText": "জাল টেনে ২০–৩০টি মাছ বালতিতে তুলে মোট ওজন মাপুন, তারপর সংখ্যা দিয়ে ভাগ করুন।",
+    "chartTitle": "মাছের গড় ওজন (বাস্তব বনাম অনুমান)",
+    "actual": "বাস্তব নমুনা",
+    "projected": "অনুমানিত বৃদ্ধি",
+    "countLabel": "কয়টি মাছ মাপা হয়েছে",
+    "totalWeightLabel": "মোট ওজন (গ্রাম)",
+    "lastSample": "সর্বশেষ নমুনা"
+  },
+  "water": {
+    "title": "পানির মান ও স্ট্রিপ রিডার",
+    "uploadTitle": "টেস্ট স্ট্রিপের ছবি তুলুন",
+    "uploadTip": "ভালো আলোতে, বোতলের রঙের চার্টের পাশে স্ট্রিপটি রেখে ছবি তুলুন।",
+    "takePhotoBtn": "স্ট্রিপের ছবি দিন (ডেমো)",
+    "waterColorLabel": "পানির রঙ",
+    "thresholdsTitle": "আদর্শ পানির মান",
+    "historyTitle": "আগের পরীক্ষাগুলো",
+    "ph": "পিএইচ (pH)",
+    "ammonia": "অ্যামোনিয়া (mg/L)",
+    "nitrite": "নাইট্রাইট (mg/L)"
+  },
+  "oxygen": {
+    "title": "রাতের অক্সিজেন ঝুঁকি",
+    "scoreLabel": "ঝুঁকির স্কোর",
+    "breakdownTitle": "কোন কারণে কত ঝুঁকি",
+    "actionsTitle": "আজ রাতে করণীয়",
+    "outlookTitle": "আগামী ৩ দিনের পূর্বাভাস",
+    "alertHistoryTitle": "আগের সতর্কবার্তা",
+    "levels": {
+      "low": "কম ঝুঁকি",
+      "medium": "মাঝারি ঝুঁকি",
+      "high": "বেশি ঝুঁকি",
+      "critical": "মারাত্মক ঝুঁকি"
+    }
+  },
+  "disease": {
+    "title": "মাছের রোগ শনাক্তকরণ",
+    "uploadTitle": "অসুস্থ মাছের ছবি তুলুন",
+    "symptomsTitle": "লক্ষণ বেছে নিন (ঐচ্ছিক)",
+    "checkBtn": "রোগ পরীক্ষা করুন (ডেমো)",
+    "resultTitle": "সম্ভাব্য রোগ ও করণীয়",
+    "confidence": "সম্ভাবনা",
+    "signs": "দেখা যাওয়া লক্ষণ",
+    "management": "প্রাথমিক ব্যবস্থাপনা",
+    "prevention": "প্রতিরোধ",
+    "withdrawalWarning": "সতর্কতা: ওষুধ ব্যবহারের পর নির্দিষ্ট প্রত্যাহারকাল (Withdrawal Period) শেষ না হওয়া পর্যন্ত মাছ বিক্রি করবেন না।",
+    "officerDisclaimer": "নিশ্চিত হতে উপজেলা মৎস্য কর্মকর্তার সাথে যোগাযোগ করুন।"
+  },
+  "assistant": {
+    "title": "মিতালি AI সহকারী",
+    "subtitle": "মাছ চাষ নিয়ে যেকোনো প্রশ্ন করুন",
+    "placeholder": "আপনার প্রশ্ন লিখুন...",
+    "send": "পাঠান",
+    "speakBtn": "শুনুন",
+    "quickQuestions": "সাধারণ প্রশ্ন",
+    "sourceLabel": "তথ্যসূত্র"
+  },
+  "alerts": {
+    "title": "সতর্কবার্তা কেন্দ্র",
+    "markRead": "পড়া হয়েছে",
+    "unread": "নতুন"
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "farmerProfile": "চাষির তথ্য",
+    "bagSize": "১ বস্তা খাবারের ওজন (কেজি)",
+    "bighaSize": "১ বিঘা = কত শতক",
+    "language": "ভাষা",
+    "banglaDigits": "বাংলা সংখ্যা (০-৯) ব্যবহার করুন",
+    "logout": "লগ আউট"
+  },
+  "voiceModal": {
+    "listening": "শুনছি... বলুন",
+    "hint": "উদাহরণ: \"আজ ৩ বস্তা খাবার দিলাম\"",
+    "stopBtn": "থামুন",
+    "confirmTitle": "আপনি কি এটাই বলেছেন?",
+    "saved": "ভয়েস থেকে হিসাব সংরক্ষণ করা হয়েছে!"
+  },
+  "roadmap": {
+    "credit": {
+      "title": "বাকিতে খাবার (ফিড অন ক্রেডিট)",
+      "scoreLabel": "মিতালি ফার্ম স্কোর",
+      "limitLabel": "সম্ভাব্য বাকির সীমা",
+      "factorsTitle": "স্কোরের ভিত্তি",
+      "applyBtn": "আবেদনের আগ্রহ জানান (পাইলট)"
+    },
+    "market": {
+      "title": "বাজার দর ও মাছ বিক্রির সময়",
+      "currentPrice": "আজকের পাইকারি দর",
+      "optimalHarvest": "সেরা বিক্রির সময়",
+      "profitEstimate": "আনুমানিক লাভ"
+    },
+    "aratdar": {
+      "title": "আড়তদার প্রি-বুকিং",
+      "nearbyTitle": "কাছাকাছি যাচাইকৃত আড়তদার",
+      "bookBtn": "বুকিং অনুরোধ পাঠান"
+    },
+    "traceability": {
+      "title": "নিরাপদ মাছ সার্টিফিকেট (QR)",
+      "verifiedSafe": "অ্যান্টিবায়োটিক-মুক্ত ও নিরাপদ চাষ",
+      "scanHint": "ক্রেতা এই QR কোড স্ক্যান করে পুকুরের সম্পূর্ণ ইতিহাস দেখতে পারবেন"
+    },
+    "outbreak": {
+      "title": "উপজেলা রোগের মানচিত্র",
+      "nearbyAlert": "আপনার ৫ কিমির মধ্যে সতর্কতা"
+    }
+  }
+}

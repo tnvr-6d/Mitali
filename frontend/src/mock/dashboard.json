@@ -1,0 +1,95 @@
+{
+  "farms": [
+    {
+      "id": "farm-1",
+      "farmer_bn": "রহিম মিয়া",
+      "upazila_bn": "ত্রিশাল",
+      "district_bn": "ময়মনসিংহ",
+      "phone": "01712-345678",
+      "ponds": 2,
+      "total_area_decimal": 65,
+      "credit_score": 78,
+      "credit_tier_bn": "A (উত্তম)"
+    },
+    {
+      "id": "farm-2",
+      "farmer_bn": "আলম হোসেন",
+      "upazila_bn": "ত্রিশাল",
+      "district_bn": "ময়মনসিংহ",
+      "phone": "01819-234567",
+      "ponds": 3,
+      "total_area_decimal": 110,
+      "credit_score": 65,
+      "credit_tier_bn": "B (গড়)"
+    },
+    {
+      "id": "farm-3",
+      "farmer_bn": "করিম শেখ",
+      "upazila_bn": "ফুলবাড়িয়া",
+      "district_bn": "ময়মনসিংহ",
+      "phone": "01671-345678",
+      "ponds": 1,
+      "total_area_decimal": 30,
+      "credit_score": 85,
+      "credit_tier_bn": "A+ (সেরা)"
+    },
+    {
+      "id": "farm-4",
+      "farmer_bn": "জামাল উদ্দিন",
+      "upazila_bn": "ভালুকা",
+      "district_bn": "ময়মনসিংহ",
+      "phone": "01912-456789",
+      "ponds": 2,
+      "total_area_decimal": 55,
+      "credit_score": 52,
+      "credit_tier_bn": "C (দুর্বল)"
+    },
+    {
+      "id": "farm-5",
+      "farmer_bn": "সেলিম রেজা",
+      "upazila_bn": "গৌরীপুর",
+      "district_bn": "ময়মনসিংহ",
+      "phone": "01756-567890",
+      "ponds": 1,
+      "total_area_decimal": 20,
+      "credit_score": 71,
+      "credit_tier_bn": "B+ (ভালো)"
+    },
+    {
+      "id": "farm-6",
+      "farmer_bn": "নূর মোহাম্মদ",
+      "upazila_bn": "মুক্তাগাছা",
+      "district_bn": "ময়মনসিংহ",
+      "phone": "01834-678901",
+      "ponds": 2,
+      "total_area_decimal": 80,
+      "credit_score": 88,
+      "credit_tier_bn": "A+ (সেরা)"
+    }
+  ],
+  "pond_markers": [
+    { "id": "pm-1", "farmer_bn": "রহিম মিয়া", "pond_bn": "বড় পুকুর (পাঙ্গাস)", "lat": 24.5812, "lon": 90.3946, "oxygen_level": "high", "oxygen_score": 68, "species_bn": "পাঙ্গাস", "biomass_kg": 2293 },
+    { "id": "pm-2", "farmer_bn": "রহিম মিয়া", "pond_bn": "বাড়ির পুকুর (তেলাপিয়া)", "lat": 24.5820, "lon": 90.3960, "oxygen_level": "low", "oxygen_score": 22, "species_bn": "তেলাপিয়া", "biomass_kg": 714 },
+    { "id": "pm-3", "farmer_bn": "আলম হোসেন", "pond_bn": "পুকুর ১", "lat": 24.5750, "lon": 90.3880, "oxygen_level": "medium", "oxygen_score": 44, "species_bn": "রুই", "biomass_kg": 1850 },
+    { "id": "pm-4", "farmer_bn": "আলম হোসেন", "pond_bn": "পুকুর ২", "lat": 24.5745, "lon": 90.3900, "oxygen_level": "critical", "oxygen_score": 82, "species_bn": "পাঙ্গাস", "biomass_kg": 3200 },
+    { "id": "pm-5", "farmer_bn": "করিম শেখ", "pond_bn": "পুকুর ১", "lat": 24.5420, "lon": 90.3550, "oxygen_level": "low", "oxygen_score": 18, "species_bn": "তেলাপিয়া", "biomass_kg": 520 },
+    { "id": "pm-6", "farmer_bn": "জামাল উদ্দিন", "pond_bn": "পুকুর ১", "lat": 24.6100, "lon": 90.3720, "oxygen_level": "high", "oxygen_score": 72, "species_bn": "কৈ", "biomass_kg": 980 },
+    { "id": "pm-7", "farmer_bn": "জামাল উদ্দিন", "pond_bn": "পুকুর ২", "lat": 24.6110, "lon": 90.3740, "oxygen_level": "medium", "oxygen_score": 48, "species_bn": "পাঙ্গাস", "biomass_kg": 1600 },
+    { "id": "pm-8", "farmer_bn": "সেলিম রেজা", "pond_bn": "পুকুর ১", "lat": 24.5560, "lon": 90.4100, "oxygen_level": "low", "oxygen_score": 25, "species_bn": "রুই", "biomass_kg": 380 },
+    { "id": "pm-9", "farmer_bn": "নূর মোহাম্মদ", "pond_bn": "পুকুর ১", "lat": 24.5950, "lon": 90.3400, "oxygen_level": "medium", "oxygen_score": 38, "species_bn": "পাঙ্গাস", "biomass_kg": 2800 },
+    { "id": "pm-10", "farmer_bn": "নূর মোহাম্মদ", "pond_bn": "পুকুর ২", "lat": 24.5960, "lon": 90.3415, "oxygen_level": "low", "oxygen_score": 15, "species_bn": "তেলাপিয়া", "biomass_kg": 650 }
+  ],
+  "fcr_distribution": [
+    { "range": "< ১.৪", "count": 1 },
+    { "range": "১.৪–১.৬", "count": 3 },
+    { "range": "১.৬–১.৮", "count": 4 },
+    { "range": "১.৮–২.০", "count": 1 },
+    { "range": "> ২.০", "count": 1 }
+  ],
+  "recent_alerts": [
+    { "id": "da-1", "farmer_bn": "রহিম মিয়া", "pond_bn": "বড় পুকুর", "type": "oxygen", "level": "high", "title_bn": "আজ রাতে অক্সিজেন ঝুঁকি বেশি (৬৮/১০০)", "time_bn": "২ ঘণ্টা আগে" },
+    { "id": "da-2", "farmer_bn": "আলম হোসেন", "pond_bn": "পুকুর ২", "type": "oxygen", "level": "critical", "title_bn": "মারাত্মক অক্সিজেন ঝুঁকি (৮২/১০০) — জরুরি পদক্ষেপ প্রয়োজন", "time_bn": "১ ঘণ্টা আগে" },
+    { "id": "da-3", "farmer_bn": "রহিম মিয়া", "pond_bn": "বড় পুকুর", "type": "water", "level": "medium", "title_bn": "অ্যামোনিয়া কিছুটা বেশি (০.৮ mg/L)", "time_bn": "৪ দিন আগে" },
+    { "id": "da-4", "farmer_bn": "জামাল উদ্দিন", "pond_bn": "পুকুর ১", "type": "fcr", "level": "medium", "title_bn": "FCR ২.১ — লক্ষ্যমাত্রার ওপরে, খাবার সমন্বয় দরকার", "time_bn": "১ দিন আগে" }
+  ]
+}

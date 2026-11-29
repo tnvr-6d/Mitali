@@ -1,0 +1,21 @@
+{
+  "latest_sample": {
+    "date": "২৬ নভেম্বর ২০২৬",
+    "days_ago": 3,
+    "fish_count_sampled": 25,
+    "total_weight_g": 5250,
+    "avg_weight_g": 210,
+    "confidence": "high"
+  },
+  "growth_series": [
+    { "day": "দিন ১", "actual": 15, "projected": 15 },
+    { "day": "দিন ১০", "actual": 34, "projected": 32 },
+    { "day": "দিন ২০", "actual": 62, "projected": 60 },
+    { "day": "দিন ৩০", "actual": 98, "projected": 95 },
+    { "day": "দিন ৪০", "actual": 135, "projected": 132 },
+    { "day": "দিন ৫০", "actual": 172, "projected": 168 },
+    { "day": "দিন ৬০", "actual": 210, "projected": 205 },
+    { "day": "দিন ৭৫", "actual": null, "projected": 285 },
+    { "day": "দিন ৯০", "actual": null, "projected": 380 }
+  ]
+}

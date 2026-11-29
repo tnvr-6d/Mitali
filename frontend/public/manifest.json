@@ -1,0 +1,24 @@
+{
+  "name": "মিতালি — মাছ চাষির AI বন্ধু",
+  "short_name": "মিতালি",
+  "description": "কম খাবারে বেশি মাছ, রাতে মাছ মরা বন্ধ — বাংলায় পুকুর ব্যবস্থাপনা সহায়ক।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F0FDF9",
+  "theme_color": "#0F766E",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

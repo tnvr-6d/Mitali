@@ -4,17 +4,17 @@
 > Format: `YYYY-MM-DD — <tool/agent name> — what was done / what's left / known bugs`
 
 ## Phase 0 — Round 1 static mockup (deadline 2026-12-05)
-- [ ] Monorepo structure created
-- [ ] Next.js + TS + Tailwind + Bangla font + PWA manifest
-- [ ] i18n (bn.json / en.json), Bangla digits
-- [ ] Mock data for রহিম মিয়া (src/mock)
-- [ ] Typed api.ts with mock switch
-- [ ] Screens: login, onboarding, home, feed, growth, water, oxygen, disease, assistant, alerts, settings
-- [ ] Roadmap screens (credit, market, aratdar, traceability, outbreak map) with "পাইলট" badge
-- [ ] Simulated voice / photo interactions
-- [ ] Charts (growth, FCR)
-- [ ] README draft
-- [ ] `npm run build` passes, deployed (Vercel / GitHub Pages) — URL: ____
+- [x] Monorepo structure created
+- [x] Next.js + TS + Tailwind + Bangla font + PWA manifest
+- [x] i18n (bn.json / en.json), Bangla digits
+- [x] Mock data for রহিম মিয়া (src/mock)
+- [x] Typed api.ts with mock switch
+- [x] Screens: login, onboarding, home, feed, growth, water, oxygen, disease, assistant, alerts, settings
+- [x] Roadmap screens (credit, market, aratdar, traceability, outbreak map) with "পাইলট" badge
+- [x] Simulated voice / photo interactions
+- [x] Charts (growth, FCR)
+- [x] README draft
+- [ ] `npm run build` passes, deployed (Vercel / GitHub Pages) — URL: ____ (`npm run build` passes & static export ready in `frontend/out/`; deploy URL pending)
 
 ## Phase 1 — Backend core + engines
 - [ ] FastAPI + SQLModel + config + .env.example
@@ -68,3 +68,4 @@
 
 ## Notes log
 - 2026-11-29 — setup — Kit created (AGENTS.md, PROMPTS.md, PROGRESS.md). Nothing built yet.
+- 2026-11-29 — Antigravity — Completed Phase 0 static clickable mockup in `frontend/` (Next.js App Router, TypeScript, Tailwind CSS, `Hind Siliguri` Bangla font, PWA manifest, `output: 'export'`, all 11 core screens + 5 "পাইলট" roadmap screens, `src/i18n/bn.json` & `en.json` with Bangla digits, `src/mock/*.json` for রহিম মিয়া, typed `src/lib/api.ts`, simulated voice/strip/disease interactions, Recharts growth & FCR charts, `backend/README.md`, and `README.md`). `npm run build` passed (19/19 static pages exported). Left: deploy `frontend/` to Vercel or GitHub Pages.

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  --bg-water: #f0fdf9;
+  --teal-deep: #0f766e;
+  --teal-mid: #0d9488;
+  --teal-light: #ccfbf1;
+}
+
+body {
+  background-color: #e6f4f1;
+  color: #0f172a;
+  font-family: var(--font-hind-siliguri), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure minimum 48px tap targets for accessibility on low-literacy mobile usage */
+.tap-target {
+  min-height: 48px;
+}

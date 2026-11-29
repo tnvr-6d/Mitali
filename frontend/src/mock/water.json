@@ -1,0 +1,21 @@
+{
+  "strip_demo_result": {
+    "ph": 7.6,
+    "ammonia_mgL": 0.8,
+    "nitrite_mgL": 0.2,
+    "image_quality": "good",
+    "confidence": 0.91,
+    "status_bn": "অ্যামোনিয়া কিছুটা বেশি (সতর্কতা)",
+    "advice_bn": "পিএইচ (৭.৬) আদর্শ অবস্থায় আছে, তবে অ্যামোনিয়া ০.৮ mg/L। আজ খাবার ১০% কমিয়ে দিন এবং সম্ভব হলে ২০% নতুন পানি দিন।"
+  },
+  "thresholds": [
+    { "param": "পিএইচ (pH)", "ideal": "৭.০ – ৮.৫", "warn": "৬.৫–৭.০ বা ৮.৫–৯.০", "danger": "< ৬.৫ বা > ৯.০" },
+    { "param": "অ্যামোনিয়া", "ideal": "< ০.৫ mg/L", "warn": "০.৫ – ১.০ mg/L", "danger": "> ১.০ mg/L" },
+    { "param": "নাইট্রাইট", "ideal": "< ০.৩ mg/L", "warn": "০.৩ – ০.৫ mg/L", "danger": "> ০.৫ mg/L" }
+  ],
+  "history": [
+    { "id": "wt-1", "date": "২৫ নভেম্বর", "ph": 7.6, "ammonia_mgL": 0.8, "nitrite_mgL": 0.2, "water_color_bn": "গাঢ় সবুজ", "source": "strip_photo", "status": "warn" },
+    { "id": "wt-2", "date": "১৮ নভেম্বর", "ph": 7.4, "ammonia_mgL": 0.3, "nitrite_mgL": 0.1, "water_color_bn": "হালকা সবুজ", "source": "manual", "status": "ideal" },
+    { "id": "wt-3", "date": "১০ নভেম্বর", "ph": 7.5, "ammonia_mgL": 0.2, "nitrite_mgL": 0.1, "water_color_bn": "হালকা সবুজ", "source": "strip_photo", "status": "ideal" }
+  ]
+}
