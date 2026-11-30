@@ -1,58 +1,96 @@
 # মিতালি (Mitali) — মাছ চাষির AI বন্ধু
 
-> **Round 1 Status:** Static, clickable frontend mockup (`NEXT_PUBLIC_USE_MOCK=true`). Backend & live AI integration are scheduled for Phases 1–3.
+**The AI companion for Bangladesh’s fish journey — from pond to plate, from the Halda to the sea.**
 
-**"কম খাবারে বেশি মাছ, রাতে মাছ মরা বন্ধ।"**
-A Bangla-first, voice-first, mobile-ready PWA for smallholder pond fish farmers in Bangladesh.
+- **Live prototype:** https://mitali-rho.vercel.app
+- **Competition:** Aethermind 2026 (BUCC) · Track: Agriculture / Agritech
+- **UN SDG targets:** **2.3** (primary) · 14.b · 14.4 · 15.1
+- **License:** [MIT](LICENSE)
+
+> **Round 1 status:** a static, frontend-only clickable prototype. Every number, buyer, river report and price on the site is **sample data**. There is no backend, database, external API call or trained ML model in this repository yet; those are built during the Round 2 build window (Dec 11–20, 2026).
 
 ---
 
 ## Problem
-Smallholder pond farmers in Bangladesh (Mymensingh, Jashore, Cumilla, etc.) regularly lose money to two preventable problems: <!-- TODO: add sourced statistic -->
-1. **Over- or under-feeding:** Without regular biomass calculation and FCR tracking, expensive feed is wasted or fish grow slowly.
-2. **Overnight dissolved-oxygen crashes:** Cloudy days followed by warm, calm nights cause sudden dawn fish kills.
+Bangladesh’s fish economy runs on guesswork:
+- **Ponds:** farmers feed without knowing fish weight, waste costly feed, and lose whole ponds overnight when dissolved oxygen crashes after cloudy days.
+- **Market:** fish pass through many hands; farmers earn less, families pay more, buyers can’t find traceable fish.
+- **Sea:** storm signals don’t always reach fishers in time or in plain Bangla.
+- **Rivers:** brood-fish poaching, current nets and sand mining hit the Halda and other rivers; locals have no safe way to report.
 
-## Solution
-**Mitali (মিতালি)** turns complex aquaculture science into simple daily Bangla guidance:
-- **আজকের খাবার (Smart Feed Planner):** Daily kg, bags (বস্তা), meal times, and plain-Bangla explanations.
-- **রাতের অক্সিজেন ঝুঁকি (Oxygen Crash Predictor):** 0–100 risk gauge with point-by-point factor breakdown and night action steps.
-- **ভয়েস লগিং (🎤 বলুন):** Speak feed logs in Bangla/Banglish with a confirmation card before saving.
-- **টেস্ট স্ট্রিপ ও রোগ শনাক্তকরণ:** Photo-based pH/ammonia strip reading and fish disease guidance with withdrawal-period warnings and Upazila Fisheries Officer CTAs.
-- **বৃদ্ধি ও FCR চার্ট:** Actual vs. projected growth and weekly FCR vs. target band.
-- **পাইলট রোডম্যাপ (Pilot):** Feed-on-Credit score, Market & Harvest timing, Aratdar booking, Safe Fish QR traceability, and Upazila outbreak map.
+## Solution — one platform, four modules
+| Module | For | What it does | Round 1 |
+|---|---|---|---|
+| **খামার Khamar** | Pond farmers | Daily feed plan with reasons, overnight oxygen alert, satellite/weather water check with action plan, disease help, Bangla voice, farm profit & loss | Clickable demo |
+| **বাজার Bazar** | Families, shops, suppliers, exporters | Direct buying and bidding, batched delivery, input suppliers, cold storage, export lots | Pilot mockup |
+| **সাগর Sagar** | Marine fishers | Storm signals by voice, likely fishing zones, ban alerts, SOS | Pilot mockup |
+| **রক্ষা Rokkha** | Citizens and authorities | Anonymous reports on 9 rivers incl. the Halda, sand-mining watch, authority dashboard with separate login | Pilot mockup |
 
-## SDG Alignment
-- **SDG 2.3 (Primary):** Double agricultural productivity and incomes of small-scale food producers through data-driven feeding and reduced mortality.
-- **SDG 2.4:** Sustainable food production systems that reduce feed waste and water pollution.
-- **SDG 3.9 (Bonus):** Curated, non-antibiotic-first disease guidance with withdrawal-period warnings for safer food.
+## Main pages
+| Page | Route |
+|---|---|
+| Landing page | `/` |
+| Farmer platform home | `/app` |
+| Water test & action plan | `/app/water/plan` |
+| Farm accounts | `/app/farm` |
+| New farmer advisor & pond leases | `/app/start` |
+| Export options · News | `/app/export` · `/app/news` |
+| Bazar · Sagar · Rokkha | `/app/bazar` · `/app/sagar` · `/app/rokkha` |
+| Buyer shop with bidding | `/shop` |
+| B2B dashboards (dealer/MFI, buyer, delivery) | `/dashboard`, `/dashboard/bazar`, `/dashboard/delivery` |
+| Authority login → river dashboard | `/admin/login` → `/dashboard/rokkha` (demo login, no real authentication) |
 
-## Tech Stack
-- **Frontend (Phase 0):** Next.js (App Router, static export), TypeScript, Tailwind CSS, Recharts, Lucide Icons, `Hind Siliguri` Bangla font, PWA manifest.
-- **Backend (Phase 1+):** FastAPI, SQLModel, SQLite/Postgres, Open-Meteo weather API, OpenAI SDK behind `AIProvider` abstraction.
+## Tech stack (Round 1)
+- **Framework:** Next.js 15 (App Router, static export), React 19, TypeScript
+- **Styling:** Tailwind CSS v4
+- **Charts & icons:** Recharts, Lucide React
+- **Maps:** Leaflet with OpenStreetMap tiles; Esri World Imagery tiles for the satellite view
+- **Fonts:** Hind Siliguri and Baloo Da 2 (Google Fonts)
+- **Hosting:** Vercel
 
-## Screenshots
-> _Placeholder: Add mobile screenshots (360×740) of Home, Feed, Oxygen, and Disease screens here._
+**Planned for Round 2 (not in this repo yet):** FastAPI backend and database, Open-Meteo weather API, Copernicus Sentinel-2 satellite data, speech-to-text, LLM and vision models for Bangla voice logging and photo checks.
 
-## How to Run Locally (Frontend Mockup)
+## Use of AI tools and outside resources (Rulebook §7.2)
+We used AI coding assistants to help write this repository. A human team member reviewed, ran and tested the output.
 
+| Tool | Used for |
+|---|---|
+| **Claude Code** (Anthropic) | Project spec, frontend code, sample data, landing page, pitch deck and video script drafts |
+| **Google Antigravity** (Gemini models) | First version of the static frontend mockup |
+| **OpenCode** (free hosted models) | Small frontend fixes |
+
+- **Sample data:** all mock data in `frontend/src/mock/` and inside pages was written with AI help and is illustrative only. Feed rates, water thresholds, product doses, prices and dates are **unverified** and must be checked against Department of Fisheries (DoF) guidance before real use.
+- **Images and video:** the prototype contains no AI-generated images. Any AI-generated image or video in our pitch will be labelled.
+- **Open-source libraries and services:** listed under Tech stack above, each under its own license. Map data © OpenStreetMap contributors; satellite imagery © Esri.
+
+## Run locally
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # static export to frontend/out/
 ```
 
-Open `http://localhost:3000` in your browser (recommended mobile viewport: `360×740`).
-
-To build the static export (`frontend/out/`):
-
-```bash
-cd frontend
-npm run build
+## Project structure
+```
+AGENTS.md            Full product & engineering spec
+PROMPTS.md           Phase-by-phase prompts for AI coding agents
+docs/PROGRESS.md     Progress log
+docs/VIDEO_SCRIPT.md 3-minute pitch video script
+frontend/            Next.js static prototype
+backend/             Placeholder only (built in Round 2)
 ```
 
-## Roadmap
-- **Phase 0 (Done):** Round 1 static clickable mockup + PWA manifest + static export.
-- **Phase 1:** FastAPI backend, SQLModel DB, deterministic biomass/feed/FCR engines + pytest.
-- **Phase 2:** Live Open-Meteo weather + Oxygen Crash Predictor + daily 4 PM alerts.
-- **Phase 3:** OpenAI voice logging, test strip vision, disease checker, and Bangla RAG assistant.
-- **Phase 4–5:** Demo mode, live deployment (Vercel + Render/Railway), offline hardening, final QA.
+## Limitations (honest)
+- Round 1 is a prototype on sample data; nothing has been field-tested.
+- Satellites cannot measure oxygen, pH or ammonia directly; the water check shows estimates with confidence levels.
+- The authority login is a demo stored in the browser.
+- No real partnerships exist yet with any buyer, lender or government body; names of public bodies are information only.
+
+## Team
+| Name | Role | Department, University |
+|---|---|---|
+| [Name] | [Role] | [Dept, University] |
+| [Name] | [Role] | [Dept, University] |
+| [Name] | [Role] | [Dept, University] |
+| [Name] | [Role] | [Dept, University] |
