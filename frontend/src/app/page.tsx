@@ -116,7 +116,7 @@ export default function LandingPage() {
               href="/app"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-teal-900 hover:bg-teal-800 text-amber-300 text-sm font-bold shadow-sm"
             >
-              {bn ? "অ্যাপ দেখুন" : "View App"} <ArrowRight className="w-4 h-4" />
+              {bn ? "প্ল্যাটফর্ম দেখুন" : "Open Platform"} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default function LandingPage() {
                 href="/app"
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-amber-400 text-teal-950 font-extrabold text-base shadow-lg hover:bg-amber-300"
               >
-                {bn ? "চাষির অ্যাপ দেখুন" : "View Farmer App"} <ArrowRight className="w-5 h-5" />
+                {bn ? "চাষির প্ল্যাটফর্ম দেখুন" : "Open Farmer Platform"} <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
                 href="/dashboard"
@@ -350,48 +350,51 @@ export default function LandingPage() {
 
       {/* How It Works — 3 steps */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold text-center mb-12">
-            {bn ? "কীভাবে কাজ করে?" : "How It Works"}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-xs font-extrabold tracking-widest text-amber-700 uppercase mb-2">
+            {bn ? "কীভাবে কাজ করে" : "How it works"}
+          </p>
+          <h2 className="text-3xl font-extrabold text-center mb-12 text-teal-950">
+            {bn ? "তথ্য আসে, AI বোঝে, মানুষ কাজ করে" : "Data comes in, AI understands, people act"}
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 step: bn ? "১" : "1",
-                title: bn ? "পুকুর সেটআপ ও পোনা তথ্য দিন" : "Set Up Pond & Stock Info",
+                title: bn ? "তথ্য আসে — প্রায় কিছু না লিখেই" : "Data comes in — with almost no typing",
                 desc: bn
-                  ? "আয়তন (শতক), গভীরতা, প্রজাতি, পোনার সংখ্যা ও গড় ওজন দিন — এক মিনিটে শেষ।"
-                  : "Enter area, depth, species, stocking count, and avg weight in under a minute.",
-                icon: Fish,
+                  ? "চাষি মুখে বলেন বা ছবি তোলেন; বাকিটা আসে আবহাওয়া, স্যাটেলাইট, খাবারের লগ, বাজার ও নাগরিক রিপোর্ট থেকে।"
+                  : "Farmers speak or snap a photo; the rest comes from weather, satellite, feed logs, the market and citizen reports.",
+                icon: Mic,
               },
               {
                 step: bn ? "২" : "2",
-                title: bn ? "মিতালি হিসাব করে বলে দেয়" : "Mitali Calculates & Advises",
+                title: bn ? "মিতালি বিশ্লেষণ করে, কারণসহ" : "Mitali analyses — and shows why",
                 desc: bn
-                  ? "বায়োমাস, দৈনিক খাবার, FCR, এবং রাতের অক্সিজেন ঝুঁকি — প্রতিটি গুণিতকের ব্যাখ্যাসহ।"
-                  : "Biomass, daily feed, FCR, and nightly oxygen risk — each multiplier fully explained.",
+                  ? "খাবারের হিসাব, অক্সিজেন ঝুঁকি, পানির অবস্থা, কোন মাছ লাভজনক, কোন রিপোর্ট জরুরি — প্রতিটি সিদ্ধান্তের কারণ দেখায়।"
+                  : "Feed plan, oxygen risk, water condition, which fish pays, which report is urgent — every decision with its reasons.",
                 icon: Sparkles,
               },
               {
                 step: bn ? "৩" : "3",
-                title: bn ? "মুখে বলে লগ করুন, ছবিতে পরীক্ষা করুন" : "Log by Voice, Check by Photo",
+                title: bn ? "সঠিক মানুষের কাছে সঠিক কাজ" : "The right action reaches the right person",
                 desc: bn
-                  ? "\"আজ ৩ বস্তা খাবার দিলাম\" — ভয়েস লগিং, টেস্ট স্ট্রিপ ফটো, অসুস্থ মাছের ছবি থেকে রোগ শনাক্ত।"
-                  : "Voice logging, test strip photo reading, and fish disease detection from photos.",
-                icon: Mic,
+                  ? "চাষি পান আজকের করণীয়, ক্রেতা পান সরাসরি মাছ, রাইডার পান রুট, জেলে পান সংকেত, প্রশাসন পান রিপোর্ট।"
+                  : "Farmers get today’s steps, buyers get direct fish, riders get routes, fishers get signals, authorities get reports.",
+                icon: Users,
               },
-            ].map((s) => {
-              const Icon = s.icon;
+            ].map((st) => {
+              const Icon = st.icon;
               return (
-                <div key={s.step} className="text-center">
-                  <div className="w-16 h-16 rounded-3xl bg-teal-100 text-teal-700 flex items-center justify-center mx-auto mb-4 relative">
+                <div key={st.step} className="bg-white rounded-3xl border border-slate-200 p-6">
+                  <div className="w-14 h-14 rounded-2xl bg-teal-900 text-amber-300 flex items-center justify-center mb-4 relative">
                     <Icon className="w-7 h-7" />
-                    <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">
-                      {s.step}
+                    <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-amber-400 text-teal-950 text-xs font-extrabold flex items-center justify-center">
+                      {st.step}
                     </span>
                   </div>
-                  <h3 className="text-base font-extrabold text-slate-900 mb-2">{s.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{s.desc}</p>
+                  <h3 className="text-lg font-extrabold text-slate-900 mb-2">{st.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{st.desc}</p>
                 </div>
               );
             })}
@@ -400,55 +403,37 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-teal-50/50 to-white">
+      <section className="py-16 lg:py-24 bg-[#FFF8EC]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold text-center mb-12">
-            {bn ? "মূল ফিচারসমূহ" : "Core Features"}
+          <p className="text-center text-xs font-extrabold tracking-widest text-amber-700 uppercase mb-2">
+            {bn ? "মূল ফিচার" : "Key features"}
+          </p>
+          <h2 className="text-3xl font-extrabold text-center mb-12 text-teal-950">
+            {bn ? "প্রতিটি ফিচার খুলে দেখুন" : "Open any feature and try it"}
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              {
-                icon: Utensils,
-                title: bn ? "স্মার্ট খাবার হিসাব" : "Smart Feed Planner",
-                desc: bn
-                  ? "বায়োমাস, তাপমাত্রা, ক্ষুধা ও রাতের অক্সিজেন ঝুঁকি মিলিয়ে দৈনিক খাবারের হিসাব"
-                  : "Daily feed from biomass × temperature × appetite × oxygen risk multipliers",
-                color: "bg-emerald-100 text-emerald-700",
-              },
-              {
-                icon: Wind,
-                title: bn ? "অক্সিজেন ক্র্যাশ প্রিডিক্টর" : "Oxygen Crash Predictor",
-                desc: bn
-                  ? "আবহাওয়া + পুকুরের তথ্য থেকে ব্যাখ্যাযোগ্য ০–১০০ ঝুঁকি স্কোর ও করণীয়"
-                  : "Explainable 0–100 risk score from weather + pond data with action steps",
-                color: "bg-orange-100 text-orange-700",
-              },
-              {
-                icon: Mic,
-                title: bn ? "বাংলা ভয়েস লগিং" : "Bangla Voice Logging",
-                desc: bn
-                  ? "\"আজ ৩ বস্তা দিলাম\" বললেই হিসাব হয়ে যাবে — নিশ্চিতকরণ কার্ডসহ"
-                  : "Speak feed logs in Bangla — parsed, confirmed, and saved",
-                color: "bg-teal-100 text-teal-700",
-              },
-              {
-                icon: Camera,
-                title: bn ? "স্ট্রিপ রিডার ও রোগ শনাক্ত" : "Strip Reader & Disease Check",
-                desc: bn
-                  ? "pH/অ্যামোনিয়া স্ট্রিপের ছবি ও মাছের ছবি থেকে রোগ শনাক্ত — ডোজ নয়, করণীয়"
-                  : "Photo-based water test and fish disease ID — curated advice, no invented doses",
-                color: "bg-rose-100 text-rose-700",
-              },
+              { href: "/app", icon: Utensils, title: bn ? "আজকের খাবার" : "Today’s feed plan", desc: bn ? "মাছের ওজন, তাপমাত্রা, ক্ষুধা ও অক্সিজেন ঝুঁকি মিলিয়ে দৈনিক খাবার, প্রতিটি কারণসহ।" : "Daily feed from fish weight, temperature, appetite and oxygen risk, with every reason shown." },
+              { href: "/app/oxygen", icon: Wind, title: bn ? "রাতের অক্সিজেন সতর্কতা" : "Overnight oxygen alert", desc: bn ? "আবহাওয়া ও পুকুরের তথ্য থেকে ০–১০০ ঝুঁকি ও রাতের করণীয়।" : "0–100 risk from weather and pond data, with steps for the night." },
+              { href: "/app/water/plan", icon: Camera, title: bn ? "স্যাটেলাইট পানি পরীক্ষা" : "Satellite water check", desc: bn ? "কিছু না লিখেই পানির অবস্থা অনুমান; চুন, জিওলাইট, সার কতটুকু ও কোথায় পাবেন।" : "Water estimated with no typing; how much lime, zeolite or fertilizer and where to buy." },
+              { href: "/app/disease", icon: Stethoscope, title: bn ? "রোগ ও ভয়েস সহকারী" : "Disease help & voice", desc: bn ? "মাছের ছবি থেকে সম্ভাব্য রোগ, যাচাইকৃত পরামর্শ; বাংলায় মুখে বলে হিসাব।" : "Likely disease from a photo with vetted advice; Bangla voice logging." },
+              { href: "/shop", icon: ShoppingBasket, title: bn ? "সরাসরি কেনা ও নিলাম" : "Direct buying & bidding", desc: bn ? "পরিবার ও দোকান চাষি-জেলের কাছ থেকে সরাসরি কেনে বা দাম হাঁকে।" : "Families and shops buy direct from farmers and fishers, or bid." },
+              { href: "/dashboard/delivery", icon: TrendingUp, title: bn ? "একসাথে ডেলিভারি" : "Batched delivery", desc: bn ? "একই এলাকার অর্ডার একজন রাইডারকে — ডেমোতে পথ ৭৬% কম।" : "Nearby orders to one rider — 76% less distance in our demo." },
+              { href: "/app/rokkha", icon: ShieldCheck, title: bn ? "নদী রক্ষা ও প্রশাসন" : "River protection & authorities", desc: bn ? "৯টি নদীতে গোপন রিপোর্ট, বালু উত্তোলন নজরদারি, প্রশাসনের আলাদা লগইন।" : "Anonymous reports on 9 rivers, sand-mining watch, separate authority login." },
+              { href: "/app/start", icon: Leaf, title: bn ? "নতুন চাষ, রপ্তানি ও খবর" : "New farmers, export & news", desc: bn ? "কোন মাছ লাভজনক, লিজের পুকুর, রপ্তানির পথ, দাম ও নতুন জাতের খবর।" : "Which fish pays, ponds for lease, export routes, prices and new breeds." },
             ].map((f) => {
               const Icon = f.icon;
               return (
-                <div key={f.title} className="bg-white p-5 rounded-3xl border border-slate-200 shadow-xs">
-                  <div className={`w-11 h-11 rounded-2xl ${f.color} flex items-center justify-center mb-3`}>
+                <Link key={f.title} href={f.href} className="group bg-white p-5 rounded-3xl border border-slate-200 hover:border-amber-400 hover:-translate-y-0.5 transition-transform">
+                  <div className="w-11 h-11 rounded-2xl bg-amber-100 text-teal-900 flex items-center justify-center mb-3">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-sm font-extrabold text-slate-900 mb-1.5">{f.title}</h3>
+                  <h3 className="text-base font-extrabold text-slate-900 mb-1.5">{f.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{f.desc}</p>
-                </div>
+                  <span className="inline-flex items-center gap-1 mt-3 text-xs font-extrabold text-teal-800">
+                    {bn ? "দেখুন" : "Open"} <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </Link>
               );
             })}
           </div>
@@ -587,45 +572,52 @@ export default function LandingPage() {
 
       {/* Roadmap */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold text-center mb-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-xs font-extrabold tracking-widest text-amber-700 uppercase mb-2">
             {bn ? "রোডম্যাপ" : "Roadmap"}
+          </p>
+          <h2 className="text-3xl font-extrabold text-center mb-12 text-teal-950">
+            {bn ? "আজ মকআপ, কাল আসল AI, তারপর মাঠে" : "Mockup today, real AI next, then the field"}
           </h2>
-          <div className="space-y-4 max-w-2xl mx-auto">
+          <div className="grid md:grid-cols-4 gap-4">
             {[
-              { phase: bn ? "ফেজ ০" : "Phase 0", status: "✅", label: bn ? "স্ট্যাটিক মকআপ ও ল্যান্ডিং পেজ" : "Static Mockup & Landing Page" },
-              { phase: bn ? "ফেজ ১" : "Phase 1", status: "⏳", label: bn ? "ব্যাকএন্ড + ডিটারমিনিস্টিক ইঞ্জিন" : "Backend + Deterministic Engines" },
-              { phase: bn ? "ফেজ ২" : "Phase 2", status: "⏳", label: bn ? "আবহাওয়া + অক্সিজেন প্রিডিক্টর + অ্যালার্ট" : "Weather + Oxygen Predictor + Alerts" },
-              { phase: bn ? "ফেজ ৩" : "Phase 3", status: "⏳", label: bn ? "ভয়েস, স্ট্রিপ রিডার, রোগ শনাক্ত, AI সহায়ক" : "Voice, Strip Reader, Disease Check, AI Assistant" },
-              { phase: bn ? "ফেজ ৪–৫" : "Phase 4–5", status: "⏳", label: bn ? "ডেমো মোড, ডিপ্লয়, চূড়ান্ত QA" : "Demo Mode, Deploy, Final QA" },
-              { phase: bn ? "পাইলট" : "Pilot", status: "🧭", label: bn ? "বাজার, সাগর ও রক্ষা মডিউল — অংশীদারদের সাথে পাইলট" : "Bazar, Sagar & Rokkha modules — pilots with partners" },
+              { when: bn ? "৫ ডিসেম্বর পর্যন্ত" : "Until Dec 5", status: bn ? "সম্পন্ন" : "Done", title: bn ? "রাউন্ড ১: ক্লিকযোগ্য প্ল্যাটফর্ম" : "Round 1: clickable platform", desc: bn ? "৪ মডিউল, ক্রেতার বাজার, ৪টি ড্যাশবোর্ড — নমুনা তথ্যে লাইভ।" : "4 modules, buyer shop, 4 dashboards — live on sample data.", hot: true },
+              { when: bn ? "১১–২০ ডিসেম্বর" : "Dec 11–20", status: bn ? "পরবর্তী" : "Next", title: bn ? "রাউন্ড ২: খামার আসল হবে" : "Round 2: Khamar goes real", desc: bn ? "ব্যাকএন্ড ও ডাটাবেস, আসল আবহাওয়া, অক্সিজেন সতর্কতা, বাংলা ভয়েস, ছবি থেকে রোগ ও স্ট্রিপ।" : "Backend and database, real weather, oxygen alerts, Bangla voice, photo disease and strip reading." },
+              { when: bn ? "২১ ডিসেম্বর" : "Dec 21", status: bn ? "ডেমো ডে" : "Demo Day", title: bn ? "লাইভ ডেমো" : "Live demo", desc: bn ? "বিচারকরা নিজের ফোনে চাষির প্ল্যাটফর্ম চালিয়ে দেখবেন।" : "Judges try the farmer platform on their own phones." },
+              { when: bn ? "২০২৭" : "2027", status: bn ? "পাইলট" : "Pilot", title: bn ? "মাঠ পর্যায়ে পাইলট" : "Field pilot", desc: bn ? "ময়মনসিংহে চাষিদের সাথে, একটি ঋণদাতা ও ক্রেতা অংশীদার; হালদায় স্থানীয় অংশীদারদের সাথে রিপোর্টিং।" : "With farmers in Mymensingh, one lender and one buyer partner; Halda reporting with local partners." },
             ].map((r) => (
-              <div key={r.phase} className="flex items-center gap-4 bg-white border border-slate-200 rounded-2xl p-4">
-                <span className="text-xl">{r.status}</span>
-                <div>
-                  <span className="text-xs font-extrabold text-teal-800">{r.phase}</span>
-                  <p className="text-sm font-semibold text-slate-800">{r.label}</p>
+              <div key={r.title} className={`rounded-3xl p-5 border ${r.hot ? "bg-teal-900 text-white border-teal-900" : "bg-white border-slate-200"}`}>
+                <div className="flex items-center justify-between mb-3">
+                  <span className={`text-[11px] font-extrabold ${r.hot ? "text-amber-300" : "text-amber-700"}`}>{r.when}</span>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.hot ? "bg-amber-400 text-teal-950" : "bg-slate-100 text-slate-600"}`}>{r.status}</span>
                 </div>
+                <h3 className={`text-base font-extrabold mb-1.5 ${r.hot ? "text-white" : "text-slate-900"}`}>{r.title}</h3>
+                <p className={`text-xs leading-relaxed ${r.hot ? "text-teal-100" : "text-slate-600"}`}>{r.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Team Placeholder */}
-      <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-extrabold mb-4">
-            {bn ? "টিম" : "Team"}
-          </h2>
-          <div className="grid sm:grid-cols-3 gap-6 max-w-2xl mx-auto">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs">
-                <div className="w-16 h-16 rounded-full bg-teal-100 flex items-center justify-center mx-auto mb-3">
-                  <Users className="w-7 h-7 text-teal-700" />
+      {/* Team */}
+      <section className="py-16 lg:py-24 bg-[#FFF8EC]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-xs font-extrabold tracking-widest text-amber-700 uppercase mb-2">{bn ? "টিম" : "Team"}</p>
+          <h2 className="text-3xl font-extrabold mb-10 text-teal-950">{bn ? "যারা মিতালি বানাচ্ছে" : "The people building Mitali"}</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              bn ? "AI ও ডেটা" : "AI & data",
+              bn ? "ব্যাকএন্ড" : "Backend",
+              bn ? "ফ্রন্টএন্ড ও ডিজাইন" : "Frontend & design",
+              bn ? "ব্যবসা ও মাঠ গবেষণা" : "Business & field research",
+            ].map((role) => (
+              <div key={role} className="bg-white rounded-3xl p-5 border border-slate-200">
+                <div className="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-3">
+                  <Users className="w-7 h-7 text-teal-900" />
                 </div>
-                <p className="text-sm font-bold text-slate-500">{bn ? "নাম যোগ করুন" : "Add Name"}</p>
-                <p className="text-xs text-slate-400">{bn ? "ভূমিকা" : "Role"}</p>
+                <p className="text-sm font-extrabold text-slate-900">{bn ? "[নাম]" : "[Name]"}</p>
+                <p className="text-xs text-slate-500">{role}</p>
+                <p className="text-[11px] text-slate-400 mt-1">{bn ? "[বিভাগ, বিশ্ববিদ্যালয়]" : "[Dept, University]"}</p>
               </div>
             ))}
           </div>
@@ -633,27 +625,32 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-teal-900 text-teal-100 py-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <div className="flex items-center justify-center gap-2">
-            <Fish className="w-6 h-6 text-white" />
-            <span className="text-lg font-extrabold text-white">{bn ? "মিতালি" : "Mitali"}</span>
+      <footer className="bg-teal-950 net-pattern text-teal-100 py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+          <div className="md:col-span-2 space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center">
+                <Fish className="w-6 h-6 text-teal-950" />
+              </span>
+              <span className="text-xl font-extrabold text-white font-display">{bn ? "মিতালি" : "Mitali"}</span>
+            </div>
+            <p className="text-sm">
+              {bn ? "মাছ চাষির AI বন্ধু — পুকুর থেকে প্লেট, হালদা থেকে সাগর।" : "The AI companion for Bangladesh’s fish journey — pond to plate, Halda to sea."}
+            </p>
+            <p className="text-xs text-teal-300">Aethermind 2026 (BUCC) · Agriculture / Agritech · SDG 2.3 · 14.b · 14.4 · 15.1</p>
           </div>
-          <p className="text-sm">
-            {bn ? "মাছ চাষির AI বন্ধু — Aethermind 2026 (BUCC)" : "AI Companion for Fish Farmers — Aethermind 2026 (BUCC)"}
-          </p>
-          <div className="flex items-center justify-center gap-4 text-xs">
-            <Link href="/app" className="hover:text-white">
-              {bn ? "অ্যাপ" : "App"}
-            </Link>
-            <Link href="/dashboard" className="hover:text-white">
-              {bn ? "ড্যাশবোর্ড" : "Dashboard"}
-            </Link>
-            <a href="https://github.com/tnvr-6d/Mitali" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              GitHub
-            </a>
+          <div className="space-y-2 text-sm">
+            <p className="text-xs font-extrabold text-amber-300 uppercase tracking-wider">{bn ? "দেখুন" : "Explore"}</p>
+            <Link href="/app" className="block hover:text-white">{bn ? "চাষির প্ল্যাটফর্ম" : "Farmer platform"}</Link>
+            <Link href="/shop" className="block hover:text-white">{bn ? "মাছ কিনুন" : "Buy fish"}</Link>
+            <Link href="/dashboard" className="block hover:text-white">{bn ? "B2B ড্যাশবোর্ড" : "B2B dashboard"}</Link>
+            <Link href="/admin/login" className="block hover:text-white">{bn ? "প্রশাসন লগইন" : "Authority login"}</Link>
           </div>
-          <p className="text-xs text-teal-300">SDG 2.3 &amp; 2.4 · Track: Agriculture / Agritech</p>
+          <div className="space-y-2 text-sm">
+            <p className="text-xs font-extrabold text-amber-300 uppercase tracking-wider">{bn ? "প্রকল্প" : "Project"}</p>
+            <a href="https://github.com/tnvr-6d/Mitali" target="_blank" rel="noopener noreferrer" className="block hover:text-white">GitHub</a>
+            <p className="text-xs text-teal-300">{bn ? "সব তথ্য এই পর্যায়ে নমুনা।" : "All data at this stage is sample data."}</p>
+          </div>
         </div>
       </footer>
     </div>
