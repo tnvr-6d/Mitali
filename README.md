@@ -87,10 +87,10 @@ backend/             Placeholder only (built in Round 2)
 - The authority login is a demo stored in the browser.
 - No real partnerships exist yet with any buyer, lender or government body; names of public bodies are information only.
 
-## Team
-| Name | Role | Department, University |
-|---|---|---|
-| [Name] | [Role] | [Dept, University] |
-| [Name] | [Role] | [Dept, University] |
-| [Name] | [Role] | [Dept, University] |
-| [Name] | [Role] | [Dept, University] |
+## Team — Team_stone
+| Name | Department, University |
+|---|---|
+| Md. Abdullah Al Mamun Tanvir | CSE, BUET |
+| Tahmid Khan | CSE, BUET |
+| Gazi Faiaz Zafor Niloy | CSE, BUET |
+| Abdullah Zidan Rahman | CSE, BUET |

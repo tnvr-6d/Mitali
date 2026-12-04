@@ -602,22 +602,22 @@ export default function LandingPage() {
       {/* Team */}
       <section className="py-16 lg:py-24 bg-[#FFF8EC]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-extrabold tracking-widest text-amber-700 uppercase mb-2">{bn ? "টিম" : "Team"}</p>
-          <h2 className="text-3xl font-extrabold mb-10 text-teal-950">{bn ? "যারা মিতালি বানাচ্ছে" : "The people building Mitali"}</h2>
+          <p className="text-xs font-extrabold tracking-widest text-amber-700 uppercase mb-2">{bn ? "টিম · Team_stone" : "Team_stone"}</p>
+          <h2 className="text-3xl font-extrabold mb-3 text-teal-950">{bn ? "যারা মিতালি বানাচ্ছে" : "The people building Mitali"}</h2>
+          <p className="text-sm text-slate-500 mb-10">{bn ? "বুয়েট সিএসই বিভাগের চার বন্ধু" : "Four friends from CSE, BUET"}</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              bn ? "AI ও ডেটা" : "AI & data",
-              bn ? "ব্যাকএন্ড" : "Backend",
-              bn ? "ফ্রন্টএন্ড ও ডিজাইন" : "Frontend & design",
-              bn ? "ব্যবসা ও মাঠ গবেষণা" : "Business & field research",
-            ].map((role) => (
-              <div key={role} className="bg-white rounded-3xl p-5 border border-slate-200">
+              "Md. Abdullah Al Mamun Tanvir",
+              "Tahmid Khan",
+              "Gazi Faiaz Zafor Niloy",
+              "Abdullah Zidan Rahman",
+            ].map((name) => (
+              <div key={name} className="bg-white rounded-3xl p-5 border border-slate-200">
                 <div className="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-3">
                   <Users className="w-7 h-7 text-teal-900" />
                 </div>
-                <p className="text-sm font-extrabold text-slate-900">{bn ? "[নাম]" : "[Name]"}</p>
-                <p className="text-xs text-slate-500">{role}</p>
-                <p className="text-[11px] text-slate-400 mt-1">{bn ? "[বিভাগ, বিশ্ববিদ্যালয়]" : "[Dept, University]"}</p>
+                <p className="text-sm font-extrabold text-slate-900">{name}</p>
+                <p className="text-xs text-slate-500 mt-1">CSE, BUET</p>
               </div>
             ))}
           </div>
